@@ -2,31 +2,37 @@
   'use strict';
   const copy = {
     ko: {
+      promoTitle: '코코나라와 우도 한 바퀴', promoWatch: '소개 영상 보기',
       heading: '탑승 전 교육영상', intro: '차종을 눌러 조작법과 주의사항을 확인하세요.',
       models: ['코코', '파미', '오픈카'], watch: '교육영상 보기', title: '{name} 교육영상',
       close: '닫기', error: '영상을 재생할 수 없습니다.', direct: '새 창에서 열기'
     },
     en: {
+      promoTitle: 'Around Udo with Coconara', promoWatch: 'Watch in Korean',
       heading: 'Before you ride', intro: 'Choose your vehicle for a short video on controls and safety (in Korean).',
       models: ['Coco', 'Fami', 'Open-top'], watch: 'Watch guide', title: '{name} guide (Korean)',
       close: 'Close', error: 'The video could not be played.', direct: 'Open in a new tab'
     },
     ms: {
+      promoTitle: 'Udo bersama Coconara', promoWatch: 'Video bahasa Korea',
       heading: 'Sebelum memandu', intro: 'Pilih kenderaan anda untuk menonton panduan penggunaan dan keselamatan dalam bahasa Korea.',
       models: ['Coco', 'Fami', 'Kereta terbuka'], watch: 'Tonton panduan', title: 'Panduan {name} (bahasa Korea)',
       close: 'Tutup', error: 'Video tidak dapat dimainkan.', direct: 'Buka dalam tab baharu'
     },
     'zh-HK': {
+      promoTitle: '跟 Coconara 環遊牛島', promoWatch: '觀看介紹短片（韓語）',
       heading: '出發前教學短片', intro: '請選擇車款，觀看操作及安全須知短片（韓語）。',
       models: ['Coco', 'Fami', '開篷車'], watch: '觀看教學', title: '{name} 教學短片（韓語）',
       close: '關閉', error: '未能播放短片。', direct: '在新分頁開啟'
     },
     'zh-TW': {
+      promoTitle: '跟著 Coconara 暢遊牛島', promoWatch: '觀看介紹影片（韓語）',
       heading: '出發前教學影片', intro: '請選擇車款，觀看操作與安全須知影片（韓語）。',
       models: ['Coco', 'Fami', '敞篷車'], watch: '觀看教學', title: '{name} 教學影片（韓語）',
       close: '關閉', error: '無法播放影片。', direct: '在新分頁開啟'
     },
     ja: {
+      promoTitle: 'ココナラと巡る牛島の旅', promoWatch: '紹介動画を見る（韓国語）',
       heading: '乗車前のガイド動画', intro: 'ご利用の車種を選び、操作方法と注意点を動画（韓国語）でご確認ください。',
       models: ['ココ', 'ファミ', 'オープンカー'], watch: '動画を見る', title: '{name}の乗車ガイド（韓国語）',
       close: '閉じる', error: '動画を再生できません。', direct: '新しいタブで開く'
@@ -40,7 +46,9 @@
   const vehicles = ['coco', 'fami', 'open'];
   const words = () => copy[window.cocoLanguage?.()] || copy.ko;
   const name = link => words().models[vehicles.indexOf(link.dataset.guide)];
-  const title = link => words().title.replace('{name}', name(link));
+  const title = link => link.dataset.guide === 'promo'
+    ? words().promoTitle
+    : words().title.replace('{name}', name(link));
   const positions = new Map();
   let active;
   function translate() {
@@ -50,6 +58,8 @@
       el.textContent = key === 'models' ? labels.models.join(' · ') : labels[key];
     });
     links.forEach(link => {
+      // The film has its own localized caption and duration in the link.
+      if (link.dataset.guide === 'promo') return;
       const label = link.querySelector('strong');
       if (label) label.textContent = name(link);
       const time = link.querySelector('.training-label span')?.textContent;
