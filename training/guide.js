@@ -2,7 +2,7 @@
   'use strict';
   const copy = {
     ko: {
-      promoTitle: '코코나라와 우도 한 바퀴', promoWatch: '소개 영상 보기',
+      promoTitle: '코코나라 소개 영상', promoWatch: '소개 영상 보기',
       heading: '탑승 전 교육영상', intro: '차종을 눌러 조작법과 주의사항을 확인하세요.',
       models: ['코코', '파미', '오픈카'], watch: '교육영상 보기', title: '{name} 교육영상',
       close: '닫기', error: '영상을 재생할 수 없습니다.', direct: '새 창에서 열기'
