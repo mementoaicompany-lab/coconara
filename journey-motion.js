@@ -1,4 +1,4 @@
-/* One clock per scene keeps illustration, speech and coupon landing in sync. */
+/* The route animation and the silent destination films have independent clocks. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),clamp=n=>Math.max(0,Math.min(1,n));
 const ease=n=>{n=clamp(n);return n*n*(3-2*n);};
@@ -20,67 +20,102 @@ function clock(root,cycle,paint,refresh=()=>{},ready=()=>true,options={}){
  }if(records.size)requestAnimationFrame(tick);else running=false;}
  return api;
 }
-function strip(root,src){
- root.replaceChildren();root.classList.add('journey-strip');
- const layers=[0,1].map(()=>{const layer=document.createElement('div');layer.className='journey-pose';const image=document.createElement('img');image.src=src;image.alt='';image.decoding='async';layer.append(image);root.append(layer);return {layer,image,index:-1};});
- let loaded=false;Promise.all(layers.map(x=>x.image.decode().catch(()=>{}))).then(()=>{loaded=layers.every(x=>x.image.naturalWidth>0);});
- function frame(item,index){if(item.index===index)return;item.index=index;item.image.style.transform='translate('+(-(index%3)*100/3)+'%,'+(-Math.floor(index/3)*50)+'%)';}
- return {ready:()=>loaded,paint(time,cycle){
-  const duration=cycle/6,index=Math.floor(time/duration)%6,progress=(time%duration)/duration;
-  const mix=ease((time%duration-(duration-320))/320);
-  frame(layers[0],index);frame(layers[1],(index+1)%6);
-  const amplitude=1;
-  layers[0].layer.style.transform='translate('+(Math.sin(time/1700)*1.8*amplitude).toFixed(2)+'px,'+(Math.sin(time/950)*1.1*amplitude).toFixed(2)+'px) scale('+(1+.009*amplitude)+')';
-  layers[1].layer.style.transform=layers[0].layer.style.transform;
-  layers[1].layer.style.opacity=String(mix);
-  root.dataset.frame=String(index);root.dataset.blend=mix.toFixed(3);
- }};
-}
 function setupCouponStory(text){
- const photo=$('#dal-coupon-photo');if(!photo)return;
- const proof=photo.parentElement,details=proof.parentElement,card=details.parentElement,header=card.firstElementChild;
- card.classList.add('coupon-story-card','coupon-continuous','customer-journey');header.classList.add('coupon-offer-header');details.classList.add('coupon-details');proof.classList.add('coupon-proof');proof.style.animation='none';details.lastElementChild.classList.add('coupon-original-copy');
- const film=document.createElement('div');film.className='coupon-film';film.dataset.localized='true';
- film.innerHTML='<div class="coupon-canvas"><div class="coupon-art" role="img"></div><div class="coupon-caption"><span class="coupon-scene-number"></span><strong></strong></div></div><div class="coupon-journey-steps"></div><div class="coupon-film-footer"><div class="coupon-time-track" aria-hidden="true"><i></i></div><button type="button" class="coupon-play"></button></div>';
- header.after(film);film.after(proof);
- // The compact customer story sits above the real coupon and its pickup information.
- const canvas=film.querySelector('.coupon-canvas'),caption=film.querySelector('.coupon-caption');canvas.after(caption);
- film.removeAttribute('data-localized');film.querySelectorAll('.coupon-art,.coupon-caption,.coupon-journey-steps,.coupon-film-footer').forEach(el=>el.dataset.localized='true');
-proof.setAttribute('role','button');proof.tabIndex=0;
- proof.onclick=()=>window.cocoShowPhotos?.([photo.src],0,text().couponZoom);
- proof.addEventListener('keydown',e=>{if(e.target===proof&&(e.key==='Enter'||e.key===' ')){e.preventDefault();proof.click();}});
- const art=film.querySelector('.coupon-art'),poses=window.CocoTicketStory.create(art),steps=film.querySelector('.coupon-journey-steps'),play=film.querySelector('.coupon-play');
- const cycle=24000;let phase=-1,api;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- function refresh(){
-  proof.setAttribute('aria-label',text().couponZoom);art.setAttribute('aria-label',text().art);
-  [...steps.children].forEach((b,i)=>{b.lastElementChild.textContent=text().steps[i];b.setAttribute('aria-pressed',String(i===phase));});
-  film.querySelector('.coupon-scene-number').textContent=['01','02','03'][Math.max(0,phase)];film.querySelector('.coupon-caption strong').textContent=text().captions[Math.max(0,phase)];
-  play.textContent=(api?.paused?'▶ ':'⏸ ')+text()[api?.paused?'resume':'pause'];play.setAttribute('aria-pressed',String(Boolean(api?.paused)));
- }
- for(let i=0;i<3;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>api.seek([900,10000,18400][i]);steps.append(b);}
- function paint(time){poses.paint(time,cycle);const next=Math.floor(time/8000);if(next!==phase){phase=next;refresh();}
-  film.querySelector('.coupon-time-track i').style.width=(time/cycle*100)+'%';
- }
- api=clock(film,cycle,paint,refresh,poses.ready,{start:900,paused:reduced.matches});play.onclick=()=>api.toggle();
- reduced.addEventListener('change',()=>{if(reduced.matches&&!api.paused)api.toggle();});
- document.addEventListener('coco:language',()=>{refresh();poses.refreshLanguage();});refresh();
-
-}
-function setupCrewScenes(originalWords){
- const warning=$('#ferryLastInfo3')?.closest('.fade-up')?.nextElementSibling;
- [$('#home-ferry-check-body'),warning].filter(Boolean).forEach((target,index)=>{
-  const scene=document.createElement('div');scene.className='crew-check-scene crew-continuous';scene.dataset.localized='true';
-  scene.innerHTML='<div class="crew-art" role="img"></div><div class="crew-quote"><span class="crew-eyebrow"></span><div class="crew-speech"><div class="crew-speech-panel"><strong></strong><p></p></div><div class="crew-speech-panel"><strong></strong><p></p></div><div class="crew-speech-panel"><strong></strong><p></p></div></div><button type="button"></button></div><small class="crew-service-note"></small>';
-  if(index===0)target.prepend(scene);else target.firstElementChild.after(scene);
-  const poses=strip(scene.querySelector('.crew-art'),'crew-question-sheet.webp'),speech=scene.querySelector('.crew-speech'),button=scene.querySelector('button');let api,phase=-1;
-  function refresh(){const w=words();scene.querySelector('.crew-art').setAttribute('aria-label',originalWords().crewAlt);scene.querySelector('.crew-eyebrow').textContent=w.crewTitle;scene.querySelector('.crew-service-note').textContent=w.crewNote;
-   [...speech.children].forEach((panel,i)=>{panel.querySelector('strong').textContent=[w.crewAsk,w.crewAnswer,w.crewDestination][i];panel.querySelector('p').textContent=[w.crewAnswer,w.crewBoard,w.crewDestinationNote][i];panel.style.opacity=i===Math.max(0,phase)?'1':'0';panel.setAttribute('aria-hidden',String(i!==Math.max(0,phase)));});
-   button.textContent=(api?.paused?'▶ ':'⏸ ')+(api?.paused?w.play:w.paused);button.setAttribute('aria-pressed',String(Boolean(api?.paused)));if(api?.paused){speech.style.opacity='1';speech.style.transform='none';}}
-  api=clock(scene,12000,t=>{poses.paint(t,12000);const next=t<3000?0:t<8000?1:2,start=[0,3000,8000][next],end=[3000,8000,12000][next];if(phase!==next){phase=next;refresh();}
-   const fade=Math.min(ease((t-start)/300),ease((end-t)/240));speech.style.opacity=String(.45+.55*fade);speech.style.transform='translateY('+((1-fade)*5)+'px) scale('+(.98+.02*fade)+')';},refresh,poses.ready);
-  button.onclick=()=>api.toggle();document.addEventListener('coco:language',refresh);refresh();
+ const shot=$('[data-film="coupon"]'),photo=$('#dal-coupon-photo');
+ if(!shot||!photo)return;
+ const stage=shot.closest('.island-story'), steps=stage.querySelector('.island-chapters');
+ const caption=stage.querySelector('.island-caption'), proof=$('.paper-view');
+ const enlarge=()=>window.cocoShowPhotos?.([photo.src],0,text().couponZoom);
+ // A live copy of the real coupon keeps the counter animation in sync with admin edits.
+ const ticket=document.createElement('button');
+ ticket.className='island-ticket';
+ ticket.type='button';
+ ticket.innerHTML='<img alt="">';
+ ticket.hidden=true;
+ shot.append(ticket);
+ const syncCoupon=()=>{ticket.firstChild.src=photo.src;};
+ new MutationObserver(syncCoupon).observe(photo,{attributes:true,attributeFilter:['src']});
+ syncCoupon();
+ ticket.onclick=proof.onclick=()=>{
+  if(!shot.querySelector('.island-toggle').hidden)player.pause();
+  enlarge();
+ };
+ const notes=text().captions.map(()=>{
+  const note=document.createElement('span');
+  caption.append(note);
+  return note;
  });
+ const posters=['counter','shop','cream'];
+ let phase=-1;
+ const buttons=posters.map((_,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.innerHTML='<span aria-hidden="true">0'+(i+1)+'</span><strong></strong><i aria-hidden="true"></i>';
+  b.addEventListener('click',()=>player.seek(i));
+  steps.append(b);
+  return b;
+ });
+ function refresh(){
+  const c=text();
+  proof.querySelector('span').textContent=c.couponZoom;
+  ticket.setAttribute('aria-label',c.couponZoom);
+  steps.setAttribute('aria-label',c.art);
+  buttons.forEach((b,i)=>{
+   b.querySelector('strong').textContent=c.steps[i];
+   b.setAttribute('aria-pressed',String(i===phase));
+   b.setAttribute('aria-label',c.steps[i]+' · '+c.captions[i]);
+  });
+  notes.forEach((node,i)=>{
+   if(node.textContent!==c.captions[i])node.textContent=c.captions[i];
+   node.setAttribute('aria-hidden',String(i!==phase));
+  });
+ }
+ function paint(seconds){
+  const index=Math.min(2,Math.floor(seconds/4));
+  if(index!==phase){
+   phase=index;
+   if(phase!==1 && document.activeElement===ticket)buttons[phase].focus({preventScroll:true});
+   ticket.hidden=phase!==1;
+   refresh();
+  }
+  buttons.forEach((b,i)=>{
+   const fill=Math.max(0,Math.min(1,seconds/4-i));
+   const bar=b.lastElementChild;
+   const x='scaleX('+fill.toFixed(3)+')';
+   if(bar.style.transform!==x)bar.style.transform=x;
+  });
+ }
+ paint(0);
+ const player=window.CocoFilms.mount(shot,{
+  posters,title:()=>text().art,onFrame:paint,
+  onPlayback:playing=>stage.classList.toggle('is-moving',playing)
+ });
+ document.addEventListener('coco:language',refresh);
+}
+
+// All three boarding checks remain legible even when motion is disabled.
+function setupCrewScenes(){
+ const warning=$('#ferryLastInfo3')?.closest('.fade-up')?.nextElementSibling;
+ [$('#home-ferry-check-body'),warning].filter(Boolean).forEach((target,i)=>{
+  const guidance=document.createElement('aside');
+  guidance.className='boarding-note';
+  guidance.dataset.localized='true';
+  guidance.innerHTML='<strong></strong><p></p><p></p><small></small>';
+  if(i===0)target.prepend(guidance);else target.firstElementChild.after(guidance);
+  function refresh(){
+   const c=words();
+   guidance.children[0].textContent=c.crewDestination;
+   guidance.children[1].textContent=c.crewTitle+' · '+c.crewDestinationNote;
+   guidance.children[2].textContent=c.crewAsk+' '+c.crewAnswer+' '+c.crewBoard;
+   guidance.children[3].textContent=c.crewNote;
+  }
+  document.addEventListener('coco:language',refresh);
+  refresh();
+ });
+}
+function setupPark(){
+ const stage=$('[data-film="park"]');
+ if(stage)window.CocoFilms.mount(stage,{title:()=>window.COCO_CHOICE_COPY[window.cocoLanguage?.()||'ko'].parkFullTitle});
 }
 function initRoute(){const root=$('#ferry-route-journey');if(!root)return;let api;
  const boat=root.querySelector('.route-vessel'),bubble=root.querySelector('.route-time-bubble'),button=root.querySelector('button');
@@ -92,5 +127,6 @@ function initRoute(){const root=$('#ferry-route-journey');if(!root)return;let ap
  button.onclick=()=>api.toggle();document.addEventListener('coco:language',refresh);document.addEventListener('coconara:ferry-status',refresh);refresh();
 }
 window.CocoJourney=Object.freeze({setupCouponStory,setupCrewScenes});
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRoute,{once:true});else initRoute();
+function init(){initRoute();setupPark();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

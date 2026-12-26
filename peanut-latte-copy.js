@@ -1,22 +1,24 @@
 /* Winter latte copy is separate from the original guide translation catalog. */
 window.COCO_LATTE_COPY = {
   ko: {
+    coupon: "할인쿠폰 받는 법",
+    original: "실제 메뉴 사진",
     nav: '우도땅콩\n라떼',
     brand: '달콤아재',
     season: '겨울 한정',
     seasonNav: '겨울\n한정',
     title: '우도땅콩라떼',
-    tagline: '직접 기른 우도땅콩, 한 잔에 담은 고소함.',
+    tagline: '직접 기른 우도땅콩에 수제 땅콩빵 두 개.',
     caption: '달콤아재가 새롭게 선보이는 겨울 메뉴',
-    peanutTitle: '진짜 우도땅콩으로 만들어요.',
-    peanutBody: '직접 농사짓고 구운 우도땅콩을 사용해, 달콤아재만의 진하고 고소한 풍미를 담았습니다.',
+    peanutTitle: '우도에서 기르고 직접 볶아요',
+    peanutBody: '달콤아재가 직접 기른 우도땅콩을 볶아 고소한 맛을 냅니다.',
     hot: '따뜻하게',
     ice: '시원하게',
     temperatureNote: '따뜻하게도, 시원하게도 즐길 수 있어요.',
-    creamTitle: '부드러운 크림, 깊은 고소함',
-    creamBody: '진한 땅콩 풍미에 부드러운 땅콩크림, 우유와 에스프레소를 더했어요. 한 모금마다 고소함이 차분하게 어우러집니다.',
-    breadTitle: '땅콩빵을 크림에 콕.',
-    breadBody: '직접 만든 땅콩 모양 땅콩빵을 음료 위에 올렸어요. 부드러운 땅콩크림에 찍어 먹는 재미까지 함께 즐겨보세요.',
+    creamTitle: '에스프레소 위에 땅콩크림',
+    creamBody: '우유에 에스프레소를 붓고 부드러운 땅콩크림을 올려요. 따뜻하게도, 시원하게도 주문할 수 있어요.',
+    breadTitle: '첫입은 땅콩빵부터',
+    breadBody: '컵 위에 올린 수제 땅콩빵을 크림에 살짝 찍어 드셔 보세요.',
     photoTitle: '마시기 전, 여행 사진 한 장',
     photoBody: '겹겹이 담긴 라떼와 귀여운 땅콩빵 토핑. 우도에서의 한 장면을 달콤아재 시그니처 음료와 남겨보세요.',
     visitTitle: '우도 달콤아재에서 만나요.',
@@ -27,6 +29,8 @@ window.COCO_LATTE_COPY = {
     navAria: '우도땅콩라떼 · 겨울 한정 · HOT과 ICE 모두 가능'
   },
   en: {
+    coupon: "off · Get your coupon",
+    original: "Menu photo",
     nav: 'Udo peanut latte',
     brand: 'Dalkom Ajae',
     season: 'Winter only',
@@ -53,6 +57,8 @@ window.COCO_LATTE_COPY = {
     navAria: 'Udo peanut latte · Winter only · Available HOT or ICED'
   },
   'zh-HK': {
+    coupon: "折扣 · 領取方法",
+    original: "飲品實照",
     nav: '牛島花生拿鐵',
     brand: 'Dalkom Ajae',
     season: '冬季限定',
@@ -79,6 +85,8 @@ window.COCO_LATTE_COPY = {
     navAria: '牛島花生拿鐵 · 冬季限定 · 可選熱飲或凍飲'
   },
   'zh-TW': {
+    coupon: "折扣 · 如何領券",
+    original: "飲品實照",
     nav: '牛島花生拿鐵',
     brand: 'Dalkom Ajae',
     season: '冬季限定',
@@ -105,6 +113,8 @@ window.COCO_LATTE_COPY = {
     navAria: '牛島花生拿鐵 · 冬季限定 · 可選熱飲或冰飲'
   },
   ms: {
+    coupon: "diskaun · Cara dapatkan kupon",
+    original: "Foto sebenar",
     nav: 'Latte kacang Udo',
     brand: 'Dalkom Ajae',
     season: 'Khas musim sejuk',
@@ -131,6 +141,8 @@ window.COCO_LATTE_COPY = {
     navAria: 'Latte kacang tanah Udo · Khas musim sejuk · Tersedia panas atau berais'
   },
   ja: {
+    coupon: "オフのクーポンを受け取るには",
+    original: "実際の写真",
     nav: '牛島ピーナッツラテ',
     brand: 'Dalkom Ajae',
     season: '冬季限定',

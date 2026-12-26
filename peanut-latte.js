@@ -8,7 +8,7 @@
    if(!copy)return;
    document.querySelectorAll('[data-latte-copy]').forEach(el=>{const value=copy[el.dataset.latteCopy];if(value&&el.textContent!==value)el.textContent=value;});
    tab.setAttribute('aria-label',copy.navAria+' · 20% OFF');
-   panel.querySelector('img').alt=copy.alt;
+   panel.querySelector('.latte-photo img').alt=copy.alt;
    panel.querySelector('.latte-temperature').setAttribute('aria-label',copy.temperatureLabel);
   }
   function revealSelected(){
@@ -16,6 +16,22 @@
    if(current)current.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   }
   function visibility(){tab.classList.toggle('latte-away',document.hidden);}
+  const words=()=>window.COCO_LATTE_COPY[window.cocoLanguage?.()||'ko'];
+  window.CocoFilms.mount(panel.querySelector('[data-film]'),{title:()=>words().title});
+  panel.querySelector('.latte-photo').addEventListener('click',()=>{
+   const actual=panel.querySelector('.latte-photo img');
+   window.cocoShowPhotos?.([actual.src],0,words().original+' · '+words().title);
+  });
+  panel.querySelector('.latte-offer').addEventListener('click',()=>{
+   window.showPage('dalkom');
+   const coupon=document.getElementById('dalkom-coupon');
+   requestAnimationFrame(()=>{
+    coupon.scrollIntoView({block:'start',behavior:'instant'});
+    const first=coupon.querySelector('.island-chapters button');
+    first?.click();
+    first?.focus({preventScroll:true});
+   });
+  });
   refresh();visibility();
   document.addEventListener('coco:language',refresh);
   document.addEventListener('coco:page',()=>requestAnimationFrame(revealSelected));

@@ -24,59 +24,93 @@ html[lang="ko"] .tab-bar .latte-nav-label{max-width:72px}
 .tab-bar .latte-tab.active .latte-nav-label{color:#fff}
 .tab-bar .latte-tab.active{background:#c73e70}
 .latte-tab.latte-away .ice-nav-icon,.latte-tab.latte-away .ice-nav-sparkle,.latte-tab.latte-away .ice-nav-discount,.latte-tab.latte-away .latte-nav-label,.latte-tab.latte-away .latte-nav-season{animation-play-state:paused!important}
-#page-latte{--latte-cream:#fff8eb;--latte-ink:#4b3024;--latte-peanut:#ac773f;--latte-muted:#755d4c;background:var(--latte-cream);color:var(--latte-ink)}
-#page-latte .latte-content{padding:26px 18px 34px}
-#page-latte .latte-story{margin:0 auto;max-width:560px}
-#page-latte .latte-heading{margin-bottom:22px}
-#page-latte .latte-brand-line{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;font-weight:800;color:var(--latte-muted);margin-bottom:12px}
-#page-latte .latte-season{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid #c8dedd;border-radius:7px;background:#edf7f8;color:#28574f;font-size:12px;white-space:nowrap}
-#page-latte h2{font-size:38px;font-weight:900;line-height:1.25;letter-spacing:-1.5px;margin:0 0 10px;color:var(--latte-ink);word-break:keep-all}
-#page-latte .latte-heading>p{font-size:16px;line-height:1.7;word-break:keep-all;color:var(--latte-muted);margin:0}
-#page-latte .latte-photo{margin:0}
-#page-latte .latte-photo img{display:block;width:100%;height:auto;border-radius:22px 22px 64px 22px;object-fit:contain!important;box-shadow:0 8px 20px #4b302414}
-#page-latte figcaption{font-size:12px;color:var(--latte-muted);margin-top:10px;text-align:center;line-height:1.5}
-#page-latte .latte-intro{padding:24px 0 0}
-#page-latte h3{font-size:20px;font-weight:800;line-height:1.5;letter-spacing:-.5px;margin:0 0 9px;word-break:keep-all;color:var(--latte-ink)}
-#page-latte p{font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere;margin:0;color:var(--latte-muted)}
-#page-latte .latte-temperature{display:flex;gap:8px;margin-top:20px}
-#page-latte .latte-temperature>span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border-radius:8px;background:#f4e5d4;color:#85452f}
-#page-latte .latte-temperature>span:last-child{background:#e5eeee;color:#315d60}
-#page-latte .latte-temperature b{font-size:15px;font-weight:900;letter-spacing:.4px}
-#page-latte .latte-temperature small{font-size:13px;line-height:1.4}
-#page-latte .latte-temperature-note{font-size:13px;margin-top:10px;line-height:1.6}
-#page-latte .latte-details{margin-top:28px}
-#page-latte .latte-flavour{padding-top:26px;border-top:1px solid #dcc9b1}
-#page-latte .latte-dip{display:flex;gap:15px;align-items:flex-start;background:#f4e8d2;border-radius:18px;padding:23px 20px;margin-top:26px}
-#page-latte .latte-peanut{font-size:32px;line-height:1.4;flex-shrink:0}
-#page-latte .latte-dip h3{font-size:21px}
-#page-latte .latte-memory{padding:28px 0}
-#page-latte .latte-visit{border-top:1px solid #dcc9b1;padding-top:24px;display:flex;flex-direction:column;gap:16px}
-#page-latte .latte-visit strong{display:block;font-size:18px;line-height:1.5;font-weight:800}
-#page-latte .latte-visit p{font-size:14px;margin-top:4px}
-#page-latte .latte-visit a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;background:#244d42;color:#fff;border-radius:12px;font-size:15px;font-weight:800;text-decoration:none}
-#page-latte a:focus-visible,.tab-bar .latte-tab:focus-visible{outline:3px solid #b55178;outline-offset:3px}
-@media(min-width:540px){
- #page-latte .latte-content{padding:32px 24px 40px}
- #page-latte .latte-hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:22px}
- #page-latte .latte-intro{padding:0}
- #page-latte .latte-intro h3{font-size:21px}
- #page-latte .latte-intro p{font-size:15px}
- #page-latte .latte-temperature{flex-wrap:wrap;gap:6px;margin-top:14px}
- #page-latte .latte-temperature>span{padding:8px;gap:5px}
- #page-latte .latte-temperature small{font-size:12px}
- #page-latte .latte-temperature-note{font-size:12px!important}
- #page-latte .latte-visit{flex-direction:row;align-items:center;justify-content:space-between}
- #page-latte .latte-visit a{max-width:47%}
+/* The winter drink in the same editorial frame as the other two partner pages. */
+#page-latte { background: #fcf8f1; color: var(--island-roast); }
+#page-latte .latte-content { padding: 22px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+.latte-story { margin: 0 auto; max-width: 560px; }
+.latte-heading { margin: 0 0 17px; }
+.latte-brand-line, .latte-title-line, .latte-visit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
 }
-@media(max-width:539px){
- .tab-bar .latte-tab{flex-shrink:0;min-width:96px}
- #page-latte h2{font-size:34px}
- #page-latte .latte-photo{max-width:390px;margin:0 auto}
+.latte-brand-line { justify-content: flex-start; gap: 10px; color: #805026; font-weight: 800; font-size: 14px; }
+.latte-season { display: inline-flex; align-items: center; color: #21636e; font-weight: 750; font-size: 13px; }
+.latte-season::before { content: ''; display: block; width: 1px; height: 12px; background: #beac98; margin-right: 10px; }
+.latte-title-line { margin: 8px 0; }
+#latte-title { margin: 0; font-weight: 900; font-size: clamp(27px,7.4vw,37px); line-height: 1.28; letter-spacing: -.045em; }
+.latte-temperature { display: flex; align-items: center; gap: 6px; }
+.latte-temperature span { padding: 5px 8px; font-size: 12px; font-weight: 850; line-height: 1.2; letter-spacing: .03em; border-radius: 6px; background: #f8e3d5; color: #8b4022; }
+.latte-temperature span + span { color: #17546a; background: #ddeeef; }
+.latte-story p { color: #654e40; font-size: 15px; font-weight: 500; line-height: 1.7; margin: 6px 0 0; }
+.latte-heading p { margin-top: 0; }
+.latte-story .island-film { border-radius: 18px 18px 0 0; }
+.latte-offer {
+  background: var(--island-green);
+  color: white;
+  border: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px var(--island-space);
+  border-radius: 0 0 18px 18px;
+  font-size: 16px;
+  font-weight: 750;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.45;
+  text-align: start;
 }
-@media(prefers-reduced-motion:reduce){.latte-tab .ice-nav-icon,.latte-tab .ice-nav-sparkle,.latte-tab .ice-nav-discount,.latte-tab .latte-nav-label,.latte-tab .latte-nav-season{animation:none!important}}
-
-#page-latte .latte-title-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin-bottom:10px}
-#page-latte .latte-title-line h2{margin-bottom:0}
-#page-latte .latte-availability{font-size:12px;font-weight:800;color:#59675b;white-space:nowrap;padding:3px 8px;border:1px solid #d6dbcc;border-radius:6px}
-
-html[lang="ja"] #page-latte h2{min-width:0;max-width:100%;word-break:normal;overflow-wrap:anywhere}
+.latte-offer strong { font-size: 23px; color: #ffdfad; font-weight: 900; letter-spacing: -.03em; }
+.latte-offer span:last-child { margin-left: auto; font: 400 28px/1 system-ui; }
+.latte-notes {
+  display: grid;
+  gap: 18px;
+  margin: 25px 0;
+}
+.latte-story h3 { font-size: 20px; color: var(--island-roast); margin: 0; line-height: 1.4; letter-spacing: -.025em; font-weight: 850; }
+.latte-original {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0,1.25fr);
+  align-items: center;
+  gap: clamp(15px,4vw,22px);
+  padding: 21px 0;
+  border-block: 1px solid #e3d8c8;
+}
+.latte-photo { position: relative; border: 0; border-radius: 14px; cursor: zoom-in; overflow: hidden; padding:0; margin:0; background: #ece2d5; }
+.latte-photo img { width: 100%; height: auto; display: block; }
+.latte-photo span { display: block; background: #f1e6d8; padding: 6px; font-family: inherit; font-weight: 700; font-size: 12px; line-height: 1.45; color: #69472e; text-decoration: underline; text-underline-offset: 3px; }
+.latte-visit { gap: 14px; padding: 21px 0 0; }
+.latte-visit strong { font-weight: 850; font-size: 18px; line-height: 1.45; }
+.latte-visit p { font-size: 14px; margin-top: 3px; }
+.latte-visit a {
+  padding: 13px 17px;
+  border-radius: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  text-align: center;
+  color: #fff;
+  line-height: 1.5;
+  background: var(--island-green);
+  font-size: 15px;
+}
+@media(min-width:510px){
+  #page-latte .latte-content { padding: 26px 24px 38px; }
+  .latte-notes { grid-template-columns:1fr 1fr; gap: 24px; margin: 30px 0; }
+  .latte-original { grid-template-columns: minmax(0,.62fr) minmax(0,1.38fr); gap: 23px; }
+}
+@media(max-width:509px){
+  .latte-visit a { width: 100%; }
+}
+@media(max-width:355px){
+  .latte-temperature span { padding:4px; font-size:11px; }
+  .latte-original { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+  .latte-original h3 { font-size:17px; }
+  .latte-original p { font-size:14px; }
+}
+@media(prefers-reduced-motion:reduce){
+  .latte-tab .ice-nav-icon,.latte-tab .ice-nav-sparkle,.latte-tab .ice-nav-discount,.latte-tab .latte-nav-label,.latte-tab .latte-nav-season { animation:none!important; }
+}

@@ -1,4 +1,4 @@
-/* Coastal vehicle scenes and the Coconara owner's original recommendation. */
+/* Coastal vehicle scenes. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const copy={
@@ -44,24 +44,6 @@ function setupVehicles(){
  });
 }
 
-function setupOwner(){
- const section=$('.owner-reading'),header=$('.owner-reading-header'),avatar=$('#dalkom-kakao-avatar');if(!section||!header||!avatar)return;
- const identity=avatar.nextElementSibling;identity.classList.add('owner-host-speech');
- const art=document.createElement('div');art.className='owner-host-art';art.dataset.localized='true';art.setAttribute('role','img');art.innerHTML='<img class="owner-host-sheet" src="coconara-owner-sheet.webp" alt="" loading="lazy" decoding="async">';header.prepend(art);
- const quote=document.createElement('div');quote.className='owner-host-quote';quote.dataset.localized='true';identity.append(quote);
- const control=document.createElement('button');control.className='owner-host-toggle';control.type='button';control.dataset.localized='true';header.append(control);
- const titles=$$('.owner-reading .reading-title');let paused=false,visible=false;
- function refresh(){
-  const chapter=Number(section.dataset.chapter||0),heading=titles[chapter]?.textContent||'';
-  if(quote.textContent!==heading)quote.textContent=heading;
-  art.setAttribute('aria-label',words().owner);control.textContent=(paused?'▶ ':'⏸ ')+words()[paused?'play':'pause'];control.setAttribute('aria-pressed',String(paused));
-  header.dataset.paused=String(paused);header.classList.toggle('owner-beat-alt',chapter%2===1);header.style.setProperty('--owner-motion',paused||!visible||document.hidden||!$('#page-dalkom').classList.contains('active')?'paused':'running');
- }
- control.onclick=()=>{paused=!paused;refresh();};
- const watch=new MutationObserver(refresh);watch.observe(section,{attributes:true,attributeFilter:['data-chapter','class']});watch.observe($('#page-dalkom'),{attributes:true,attributeFilter:['class']});titles.forEach(title=>watch.observe(title,{childList:true,characterData:true,subtree:true}));
- window.cocoObserveMotion(header,inView=>{visible=inView;refresh();});
- document.addEventListener('visibilitychange',refresh);refreshers.push(refresh);refresh();
-}
-function init(){setupVehicles();setupOwner();document.addEventListener('coco:language',()=>refreshers.forEach(refresh=>refresh()));}
+function init(){setupVehicles();document.addEventListener('coco:language',()=>refreshers.forEach(refresh=>refresh()));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

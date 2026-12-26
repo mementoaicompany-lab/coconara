@@ -1,0 +1,696 @@
+/* Shared photography and controls for the coastal guide. */
+:root {
+  --island-ink: #143f36;
+  --island-green: #245348;
+  --island-text: #455f57;
+  --island-berry: #aa2653;
+  --island-blush: #fff2f5;
+  --island-edge: #dce6e1;
+  --island-roast: #482e22;
+  --island-space: clamp(16px, 4.8vw, 25px);
+}
+.island-film, .roast-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e7efec;
+  aspect-ratio: 16 / 9;
+}
+.island-film[hidden], .island-film [hidden] { display: none !important; }
+.island-film > .island-poster, .island-film > video, .roast-photo > img {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  pointer-events: none;
+}
+.island-film > video { opacity: 0; }
+.island-film.is-playing > video { opacity: 1; }
+.island-credit, .island-toggle {
+  position: absolute;
+  z-index: 3;
+  background: rgb(12 34 29 / 72%);
+  color: white;
+  border: 1px solid #ffffff38;
+}
+.island-credit {
+  bottom: 10px;
+  left: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.island-toggle {
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+}
+.island-toggle::before {
+  content: '';
+  width: 5px;
+  height: 13px;
+  display: block;
+  box-sizing: content-box;
+  border-inline: 3px solid;
+}
+.island-toggle[aria-pressed=true]::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  border-right: 0;
+  margin-left: 3px;
+}
+:is(.island-film, .island-story, .dalkom-benefit, #page-latte, #page-hundert) :is(button,a):focus-visible {
+  outline: 3px solid #125fa5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+#page-dalkom, #page-hundert, #page-latte {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+html[lang=ko] :is(#page-dalkom, #page-latte, #page-hundert) { word-break: keep-all; }
+
+/* Directions and coupon are the first tasks at the ice-cream shop. */
+#page-dalkom .dalkom-welcome {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  margin: 0 0 18px;
+  overflow: visible;
+}
+.shop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.shop-heading img {
+  width: clamp(74px, 23vw, 106px);
+  height: clamp(74px, 23vw, 106px);
+  flex: none;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.shop-heading h2, .park-heading h2 {
+  color: var(--island-ink);
+  font-size: clamp(24px, 6.6vw, 30px);
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  margin: 0;
+}
+.shop-heading p, .park-heading p {
+  font-size: 14px;
+  color: var(--island-text);
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.shop-heading p:last-child { color: var(--island-green); font-size: 13px; margin-top: 4px; }
+#page-dalkom .dalkom-location-actions {
+  display: grid;
+  grid-template-columns: minmax(0,1.22fr) minmax(0,1fr);
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  gap: 3px 8px;
+  padding: 0;
+}
+#page-dalkom .dalkom-directions { display: contents; }
+#page-dalkom .dalkom-directions-web { grid-area: 2/1/3/3; justify-self: center; align-self: center; padding: 6px 10px; color: #4c615a; text-decoration: underline; text-underline-offset: 3px; }
+#page-dalkom .dalkom-location-actions .map-link-btn {
+  min-height: 46px;
+  line-height: 1.35;
+  font-size: 14px !important;
+  display: flex;
+  padding: 9px 7px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  border-radius: 11px;
+  font-weight: 750;
+}
+#page-dalkom .dalkom-location-actions a.map-link-btn > span:not([data-choice-copy]) { display: none; }
+#page-dalkom #dalkom-directions { background: var(--island-green); border-color: var(--island-green); }
+.dalkom-benefit {
+  isolation: isolate;
+  border-radius: 20px;
+  border: 1px solid var(--island-edge);
+  overflow: hidden;
+  background: white;
+  margin: 0 0 20px;
+  scroll-margin-top: 4px;
+  box-shadow: 0 5px 18px #193d3008;
+}
+.island-offer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  padding: var(--island-space);
+  color: var(--island-ink);
+}
+.island-offer > div > span:first-child {
+  display: block;
+  color: var(--island-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.island-offer h2 {
+  margin: 4px 0 0;
+  font-weight: 850;
+  font-size: clamp(20px, 5.1vw, 24px);
+  letter-spacing: -.04em;
+  line-height: 1.18;
+}
+.island-offer strong { font-size: 1.76em; font-weight: 950; color: var(--island-berry); letter-spacing: -.045em; }
+.island-offer > div:last-child { display: flex; flex-direction: column; gap: 4px; }
+.island-offer [data-choice-copy=couponCounter] { font-size: 16px; font-weight: 850; line-height: 1.4; }
+@media(max-width: 525px) {
+  .island-offer { gap: 10px; }
+  .island-offer > div:last-child { width: 100%; flex-flow: row wrap; align-items: baseline; gap: 3px 9px; }
+  .island-offer [data-choice-copy=couponCounter] { font-size: 15px; }
+  .island-offer h2 { font-size: 22px; }
+  .island-offer > div:first-child { max-width: 100%; }
+}
+.island-ticket {
+  position: absolute;
+  display: block;
+  width: 47%;
+  max-width: 260px;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  border: 3px solid white;
+  box-shadow: 0 14px 22px #28191563, 0 2px 4px #28191542;
+  border-radius: 9px;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: white;
+  z-index: 2;
+}
+.island-ticket img { display: block; width: 100%; height: auto; }
+@media(prefers-reduced-motion:no-preference){
+  .island-story.is-moving .island-ticket:not([hidden]) { animation: show-paper .64s cubic-bezier(.22,.8,.25,1) both; }
+  .island-story.is-moving .island-ticket:not([hidden])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg,transparent 30%,#ffffff80 50%,transparent 70%);
+    animation: paper-light .9s .48s ease-out both;
+  }
+  @keyframes show-paper {
+    0% { transform: translate(-50%,70%) rotate(-10deg) scale(.78); opacity: 0; }
+    68% { transform: translate(-50%,-54%) rotate(-2deg) scale(1.025); opacity: 1; }
+    100% { transform: translate(-50%,-50%) rotate(-4deg); }
+  }
+  @keyframes paper-light { from {transform: translateX(-100%)} to {transform: translateX(100%)} }
+}
+.island-chapters {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(6px, 2vw, 12px);
+  margin: 14px var(--island-space) 0;
+}
+.island-chapters button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  padding: 13px 0 9px;
+  min-height: 46px;
+  font: inherit;
+  font-size: clamp(13px,3.6vw,15px);
+  line-height: 1.4;
+  word-break: inherit;
+  color: #5e726b;
+  background: transparent;
+  cursor: pointer;
+}
+.island-chapters button::before, .island-chapters i { content: ''; position: absolute; top: 0; inset-inline: 0; height: 3px; border-radius: 2px; background: #dbe5df; }
+.island-chapters i { background: #c63666; transform-origin: left; transform: scaleX(0); }
+.island-chapters button span { font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.island-chapters button strong { font-weight: 700; }
+.island-chapters button[aria-pressed=true] { color: var(--island-berry); }
+.island-chapters button[aria-pressed=true] strong { font-weight: 900; }
+.island-chapters button[aria-pressed=true]::before { background: #f4c0d0; }
+.island-caption {
+  text-align: center;
+  color: var(--island-ink);
+  margin: 2px var(--island-space) 15px;
+  line-height: 1.5;
+  font-weight: 750;
+  font-size: clamp(15px,3.9vw,17px);
+  text-wrap: balance;
+  min-height: 1.5em;
+  display: grid;
+  place-items: center;
+}
+.island-caption span { grid-area: 1 / 1; }
+.island-caption span[aria-hidden=true] { visibility: hidden; }
+.paper-coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  border-top: 1px dashed #e6b7c6;
+  gap: 16px;
+  background: var(--island-blush);
+  padding: var(--island-space);
+}
+.paper-thumb { position: relative; }
+.paper-view {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--island-berry);
+  cursor: zoom-in;
+  padding: 0;
+}
+.paper-view #dal-coupon-photo { width: 100% !important; max-width: 100%; margin-inline: auto; display: block; height: auto; border-radius: 8px; box-shadow: 0 3px 11px #41162915; }
+.paper-view span { display: inline-block; font-size: 13px; padding-top: 8px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.paper-explainer p { margin: 0; line-height: 1.55; font-size: 14px; font-weight: 600; color: var(--island-text); }
+.paper-explainer .coupon-funding { margin: 9px 0 0; font-weight: 750; font-size: 13px; color: var(--island-roast); }
+.paper-explainer .coupon-funding strong { display: block; font-size: clamp(14px, 3.75vw, 17px); color: var(--island-berry); font-weight: 850; }
+@media(max-width: 455px) {
+  .paper-coupon { gap: 13px; grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr); }
+  .paper-explainer p { font-size: 13px; }
+  .paper-explainer .coupon-funding { margin-top: 7px; }
+}
+@media(max-width: 359px) {
+  .island-chapters button span { display: none; }
+  .paper-coupon { grid-template-columns: 1fr; text-align:center; }
+  .paper-view { width: min(80%, 220px); margin: auto; }
+  .island-offer [data-choice-copy=couponCounter] { font-size: 14px; }
+}
+.roast-photo { aspect-ratio: 2.75; }
+#page-dalkom .dalkom-recommendation { margin: 0 0 18px; border: 1px solid var(--island-edge); box-shadow: none; }
+.owner-byline { padding: var(--island-space); }
+.owner-byline [hidden] { display: none !important; }
+.owner-byline [data-choice-copy=recommendHello] {
+  color: var(--island-berry);
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.owner-byline [data-choice-copy=recommendLead] {
+  font-size: clamp(20px,5.5vw,25px);
+  line-height: 1.45;
+  font-weight: 850;
+  letter-spacing: -.035em;
+  color: var(--island-ink);
+}
+#page-dalkom .dalkom-recommendation .recommendation-copy { padding: 0 var(--island-space) var(--island-space); }
+#page-dalkom .taste-proof article > span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--island-berry); margin-top: 3px; }
+#page-dalkom .taste-proof h3 { color: var(--island-ink); }
+
+/* Arrival information stays in the live status block. Only normal service has film. */
+#ferry-status-banner.normal { overflow: hidden; border-color: #b3d6c8; box-shadow: 0 3px 12px #102f2608; }
+#ferry-status-banner.normal #fsb-title { color: #146446; font-weight: 900; letter-spacing: -.035em; }
+#ferry-status-banner.normal #fsb-date { color: #586e65 !important; }
+.crossing-film {
+  margin-top: 12px;
+  aspect-ratio: auto;
+  height: clamp(160px, 44vw, 234px);
+  margin-inline: -18px;
+  width: calc(100% + 36px);
+}
+.crossing-film > :is(video,img) { object-position: center 51%; }
+.crossing-film .island-toggle { top: auto; bottom: 10px; }
+.harbor-message {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  border-radius: 9px;
+  padding: 6px 10px;
+  color: #163e35;
+  background: #fffffff0;
+  font-weight: 900;
+  font-size: clamp(13px,3.6vw,16px);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  box-shadow: 0 2px 7px #19362b1c;
+}
+.boarding-note {
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  border-left: 3px solid #367663;
+  padding: 14px 15px;
+  margin: 8px 0 15px;
+  background: #f0f6f2;
+  color: var(--island-ink);
+}
+.boarding-note strong { font-size: 18px; line-height: 1.4; }
+.boarding-note p, .boarding-note small { display: block; font-size: 14px; line-height: 1.6; margin: 7px 0 0; }
+.boarding-note small { font-size: 13px; color: #4e6359; }
+:is(#page-home,#page-ferry) .departure-card {
+  min-height: 0;
+  gap: 7px;
+  padding: 14px 16px !important;
+  box-shadow: none;
+}
+:is(#page-home,#page-ferry) .departure-card[data-direction=incoming] { background: #166653 !important; }
+:is(#page-home,#page-ferry) .departure-card[data-direction=outgoing] { background: #235987 !important; }
+:is(#page-home,#page-ferry) .departure-motion-toggle { width: 34px; height: 34px; flex: 0 0 34px; }
+:is(#page-home,#page-ferry) .departure-card .departure-ports strong { font-size: 14px; text-shadow: none; }
+:is(#page-home,#page-ferry) .departure-card .departure-ports > div > span { display: none; }
+.departure-track { height: 30px; }
+.departure-traveler { width: 51px; height: 34px; }
+.departure-card .departure-route { padding-inline: 0; }
+.departure-time-eyebrow { font-size: 12px; }
+.departure-card .home-harbor-notice p, .departure-card [id^=ferryLastInfo] { font-size: 13px !important; }
+
+/* Partner park and cafe. The existing ticket buttons keep their original barcode handlers. */
+.park-heading { margin-bottom: 16px; }
+.park-heading p { color: var(--island-green); margin: 0 0 6px; }
+.park-heading [data-choice-copy=parkFullTitle] { font: inherit; overflow-wrap: anywhere; text-wrap: balance; }
+.park-heading h2 { font-size: clamp(22px,5.85vw,27px); text-wrap: balance; }
+#page-hundert .island-film { border-radius: 17px; }
+.park-hours {
+  display: flex;
+  gap: 3px 12px;
+  flex-wrap: wrap;
+  margin: 13px 0 19px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--island-text);
+}
+.park-hours strong { color: var(--island-green); font-weight: 800; }
+#page-hundert .benefit-ticket { border-radius: 17px !important; box-shadow: none !important; margin-bottom: 15px !important; }
+#page-hundert .benefit-ticket > div:first-child { background: var(--island-green) !important; padding: 18px !important; }
+#page-hundert .benefit-ticket-cafe > div:first-child { background: #704935 !important; }
+#page-hundert .benefit-ticket-cafe button { color: #704935 !important; }
+#page-hundert .benefit-ticket > div:first-child > button { box-shadow: none !important; color: var(--island-ink) !important; border-radius: 11px !important; }
+#page-hundert .benefit-ticket > div:last-child { padding: 14px 18px !important; }
+#page-hundert .benefit-ticket > div:last-child > span { display: none; }
+#page-hundert .benefit-ticket .discount-stamp { font-size: clamp(32px, 8vw, 42px) !important; }
+#page-hundert .benefit-ticket > div:first-child > div > div:nth-child(2) { font-size: 20px !important; margin: 5px 0 !important; }
+#page-hundert .park-story { margin-top: 22px; border-color: var(--island-edge); background: white; }
+#page-hundert .park-story-intro { background: #eff5f1; }
+#page-hundert .park-highlight-icon { display: none; }
+#page-hundert .park-highlights article { display: block; }
+@media(max-width: 360px) {
+  #page-hundert .benefit-ticket > div:first-child { padding: 14px !important; }
+}
+/* Header, navigation and the reservation shortcut share a smaller footprint. */
+.header .header-logo img { object-position: 61% center; }
+body .header .header-logo { background: #fff; border-radius: 50%; overflow: hidden; }
+body .header .header-logo img { display: block; object-fit: cover !important; transform: scale(1.05); }
+body .header { padding: 14px 17px !important; }
+body .language-bar { padding-bottom: 10px; }
+body .language-bar button { min-height: 36px; }
+body .tab-bar.latte-navigation {
+  background: #1e493e !important;
+  border-bottom: 0 !important;
+  padding: 6px !important;
+  gap: 2px !important;
+  box-shadow: 0 4px 12px #0e302817 !important;
+}
+body .tab-bar.latte-navigation .tab-item {
+  min-width: 0 !important;
+  min-height: 70px;
+  padding: 6px 2px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  justify-content: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  transition: background-color .18s;
+}
+.tab-bar.latte-navigation .tab-item.active { background: var(--island-berry); box-shadow: none; }
+.tab-bar.latte-navigation .tab-item .ti { height: 26px; line-height: 24px; font-size: 21px !important; margin: 0 !important; }
+.tab-bar.latte-navigation .tab-item:not(.active) { background: none; }
+.tab-bar.latte-navigation .tab-item:is(.ice-cream-tab,.latte-tab) .ice-nav-sparkle { display: none; }
+.tab-bar.latte-navigation .ice-nav-discount { font-size: 9px !important; line-height: 1.2; padding: 2px 4px !important; }
+.tab-bar.latte-navigation :is(.latte-nav-label,[data-choice-copy=iceTab],[data-choice-copy=exhibitionTab]) {
+  text-align: center;
+  color: white;
+  animation: none;
+  line-height: 1.26 !important;
+  overflow-wrap: anywhere;
+  font-size: 12px !important;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+html[lang=ko] .tab-bar.latte-navigation {
+  display: grid !important;
+  grid-template-columns: .65fr .95fr .95fr 1.33fr 1.32fr 1.1fr !important;
+}
+html[lang=ko] .tab-bar.latte-navigation [data-choice-copy=exhibitionTab] { max-width: 68px; }
+@media(max-width: 525px){
+  html[lang=ko] .tab-bar.latte-navigation { grid-template-columns: .65fr .96fr .96fr 1.34fr 1.17fr 1.11fr !important; }
+  html[lang=ko] .tab-bar.latte-navigation .tab-item { font-size: 11px !important; }
+  html[lang=ko] .tab-bar.latte-navigation :is(.latte-nav-label,[data-choice-copy=iceTab],[data-choice-copy=exhibitionTab]) { font-size: 11px !important; letter-spacing: -.035em; }
+  html[lang=ko] .tab-bar.latte-navigation .latte-nav-season { display: none; }
+  html[lang=ko] .tab-bar.latte-navigation .ice-nav-discount { font-size: 8px !important; padding: 2px 3px !important; }
+  html[lang=ko] .tab-bar.latte-navigation .tab-item .ti { font-size: 18px !important; gap: 2px; }
+}
+@media(max-width: 369px){
+  html[lang=ko] .tab-bar.latte-navigation { gap: 0 !important; padding-inline: 3px !important; }
+  html[lang=ko] .tab-bar.latte-navigation .ice-nav-discount { font-size: 0 !important; padding: 2px !important; }
+  html[lang=ko] .tab-bar.latte-navigation .ice-nav-discount::after { content: '20%'; font-size: 9px; }
+  html[lang=ko] .tab-bar.latte-navigation .tab-item .ti { font-size: 16px !important; }
+  html[lang=ko] .tab-bar.latte-navigation .tab-item { letter-spacing: -.06em; }
+}
+@media(min-width: 526px) {
+  html[lang=ko] .tab-bar.latte-navigation .latte-nav-label { margin-left: 19px; }
+}
+html:not([lang=ko]) .tab-bar.latte-navigation .tab-item { flex-basis: max-content; min-width: 66px !important; max-width: 94px; }
+html:not([lang=ko]) .tab-bar.latte-navigation :is(.latte-tab,.ice-cream-tab) { min-width: 106px !important; max-width: 125px; }
+html:not([lang=ko]) .tab-bar.latte-navigation .latte-nav-label { white-space: normal; word-break: normal; }
+html:not([lang=ko]) .tab-bar.latte-navigation .latte-nav-season { display: none; }
+html:not([lang=ko]) .tab-bar.latte-navigation .latte-nav-copy { padding: 0; }
+html:not([lang=ko]) .tab-bar.latte-navigation [data-choice-copy=exhibitionTab] { word-break: normal; }
+/* The floating shortcut has a dedicated home only. It must never obscure the coupons it opens. */
+body:has(:is(#page-dalkom,#page-hundert,#page-latte).active) #giftFab { display: none !important; }
+body #giftFab { border-radius: 18px; min-width: auto !important; padding: 10px 13px !important; gap: 7px !important; background: #ad2758; box-shadow: 0 5px 18px #7c234639; }
+body #giftFab > span:first-child { font-size: 22px !important; }
+body #giftFab > span:last-child { font-size: 13px !important; }
+#couponPopupBg .gift-partner-card { background: #fff !important; border: 1px solid var(--island-edge) !important; border-radius: 16px !important; }
+#couponPopupBg .gift-partner-card > div:first-child > div:first-child {
+  width: 76px !important;
+  height: 80px !important;
+  border-radius: 11px !important;
+  animation: none !important;
+  font-size: 0 !important;
+}
+#couponPopupBg .gift-partner-dalkom > div:first-child > div:first-child { background: url('scenes/dessert.webp') center / cover !important; }
+#couponPopupBg .gift-partner-park > div:first-child > div:first-child { background: url('scenes/domes.webp') center / cover !important; }
+#couponPopupBg .gift-partner-card > div:last-child { color: var(--island-text) !important; border-color: var(--island-edge) !important; }
+#couponPopupBg .gift-partner-card > div:first-child > div:nth-child(2) > div:nth-child(2) { color: var(--island-text) !important; }
+@media(prefers-reduced-motion:reduce){
+  .tab-bar .ice-nav-icon, .tab-bar .ice-nav-discount, #giftFab { animation: none !important; }
+}
+
+/* Status always comes from the original live banner. Keep special notices readable. */
+#ferry-status-banner:is(.cancel, .closed) #fsb-date,
+#ferry-status-banner:is(.cancel, .closed) #fsb-updated { color: white !important; opacity: .96; }
+#ferry-status-banner.cancel { background: #a62d3c !important; border: 0; box-shadow: none; }
+#ferry-status-banner.cancel::before, #ferry-status-banner.cancel::after { display: none !important; }
+#ferry-status-banner:is(.cancel, .closed) #fsb-badge {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  padding: 4px 10px !important;
+  border: 1px solid #ffffffa3;
+  border-radius: 7px !important;
+  background: #ffffff14 !important;
+}
+#ferry-status-banner:not(.normal) .fsb-body { word-break: keep-all; overflow-wrap: anywhere; }
+#ferry-status-banner.normal #fsb-memo-wrap:not([hidden]) { margin-block: 12px !important; }
+#page-home .departure-card[data-ferry-status=cancel] .departure-track,
+#page-home .departure-card[data-ferry-status=closed] .departure-track,
+#page-home .departure-card[data-ferry-status=pending] .departure-track { display: none; }
+#dalkom-coupon [data-choice-copy=fundingFocus] { text-wrap: balance; }
+#page-hundert .benefit-ticket-cafe > div:first-child > button { color: #704935 !important; }
+@media (max-width: 520px) {
+  #page-hundert .benefit-ticket > div:first-child {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center;
+    gap: 9px !important;
+    padding: 16px !important;
+  }
+  #page-hundert .benefit-ticket > div:first-child > button {
+    width: auto !important;
+    padding: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.4;
+    max-width: 112px;
+    min-height: 46px;
+    margin: 0 !important;
+  }
+  #page-hundert .benefit-ticket > div:first-child > div > div:nth-child(2) { font-size: 17px !important; }
+  #page-hundert .benefit-ticket .discount-stamp { font-size: 31px !important; }
+}
+@media(max-width: 360px) {
+  #page-hundert .benefit-ticket > div:first-child { grid-template-columns: 1fr !important; }
+  #page-hundert .benefit-ticket > div:first-child > button { max-width: none; }
+  .shop-heading p { font-size: 13px; }
+  #page-dalkom .dalkom-location-actions a.map-link-btn { font-size: 13px !important; padding-inline: 4px; }
+  #page-dalkom .shop-heading h2 { font-size: 23px; }
+}
+@media(min-width: 361px) and (max-width: 430px) {
+  #page-dalkom .paper-coupon { gap: 15px; grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr); }
+  #page-dalkom .paper-explainer p { font-size: 13px; }
+  #page-dalkom .paper-explainer .coupon-funding strong { font-size: 14px; }
+}
+@media(max-width: 649px) {
+  .header .header-text p { font-size: 11px !important; }
+}
+.dalkom-fullscreen .dalkom-full-controls:has(.full-next:disabled) { display: none; }
+
+/* Use in-flow shortcuts above the timetable and below the map, clear of times and pins. */
+#page-home .harbor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0 12px;
+  min-height: 52px;
+}
+#page-home .harbor-heading h2 {
+  margin: 0;
+  font-size: clamp(18px, 5vw, 22px);
+  line-height: 1.3;
+  color: var(--island-ink);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.harbor-benefits { width: max-content; max-width: 46%; flex: none; min-height: 52px; }
+#page-home #giftFab {
+  position: static;
+  animation: none;
+  max-width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  padding: 8px 12px !important;
+  box-shadow: none;
+  text-wrap: balance;
+}
+.map-coupons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--island-ink);
+  border: 1px solid #e9cad5;
+  padding: 14px;
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.45;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.map-coupons strong { font-size: 16px; font-weight: 850; }
+.map-coupons small { display: block; font-size: 13px; color: var(--island-text); margin-top: 2px; }
+.map-coupons .map-rate {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--island-berry);
+  background: var(--island-blush);
+  border-radius: 10px;
+  padding: 10px 7px;
+}
+.map-coupons svg { margin-left: auto; flex: none; }
+@media(prefers-reduced-motion:no-preference) {
+  #giftFab.visible > span:first-child { animation: gift-nod 5s 1s ease-in-out infinite; }
+  @keyframes gift-nod { 0%, 18%, 100% { transform: none; } 5% { transform: rotate(-9deg); } 12% { transform: rotate(8deg); } }
+}
+#page-home .harbor-boarding {
+  color: var(--island-text);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#page-home .harbor-boarding strong { color: var(--island-green); font-weight: 850; font-size: 16px; }
+#page-home .harbor-boarding p { margin: 4px 0 0; }
+#page-home .home-harbor-notice { display: none; }
+.island-owner {
+  background: white !important;
+  color: var(--island-ink);
+  gap: 14px !important;
+  padding: 16px !important;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.island-owner > img {
+  width: clamp(70px, 21vw, 94px);
+  height: clamp(68px, 19vw, 82px);
+  border-radius: 12px;
+  flex: none;
+  object-fit: cover !important;
+}
+.island-owner > div > div:first-child { color: var(--island-berry) !important; font-size: 11px !important; }
+.island-owner > div > div:nth-child(2) {
+  color: var(--island-ink) !important;
+  font-size: 17px !important;
+  line-height: 1.45;
+}
+.island-owner > div > div:last-child { color: var(--island-text) !important; font-size: 13px !important; line-height: 1.6; }
+.island-owner > span { color: var(--island-ink) !important; font-size: 12px !important; }
+.training-image img { aspect-ratio: 4 / 3; object-fit: cover; }
+@media(max-width: 360px) {
+  #page-home #giftFab { padding-inline: 9px !important; }
+  .island-owner { gap: 10px !important; padding: 13px !important; }
+  .island-owner > img { width: 62px; }
+  .island-owner > div > div:nth-child(2) { font-size: 16px !important; }
+}
+
+#page-home #giftFab > span:last-child {
+  color: white;
+  font-size: 13px !important;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+#page-home #giftFab > span:last-child > span { font: inherit !important; }
+#dal-offer-name strong { margin-inline: .035em; }
+
+#page-hundert .park-heading { position: relative; }
+#page-hundert .park-heading p { padding-right: 48px; }
+#page-hundert .park-heading .admin-fab {
+  position: absolute;
+  left: auto !important;
+  right: -4px !important;
+  top: -9px;
+  bottom: auto !important;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  z-index: 1;
+}
+#page-hundert .park-heading h2 { padding-top: 4px; }

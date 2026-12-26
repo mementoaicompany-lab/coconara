@@ -27,12 +27,22 @@
    card.classList.add('gift-partner-card',i===0?'gift-partner-dalkom':'gift-partner-park');card.setAttribute('role','button');card.tabIndex=0;
    card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.click();}});
   });
-  document.querySelectorAll('.coupon-offer-header>div:first-child>div:nth-child(2)>span').forEach(el=>el.classList.add('discount-stamp'));
   document.querySelectorAll('.benefit-ticket,.dalkom-welcome').forEach(card=>{
    const refresh=visible=>card.classList.toggle('benefit-in-view',visible);
    window.cocoObserveMotion?.(card,refresh);
    if(card.matches('.benefit-ticket')&&'ResizeObserver'in window)new ResizeObserver(()=>card.style.setProperty('--ticket-width',card.offsetWidth+'px')).observe(card);
   });
+  // Keep the existing sign-in control out of the barcode and discount text.
+  const admin=document.querySelector('.admin-fab'), heading=document.querySelector('.park-heading');
+  if(admin && heading){
+   const home=admin.parentElement, next=admin.nextSibling;
+   const placeAdmin=()=>{
+    if(heading.closest('.page').classList.contains('active')) heading.append(admin);
+    else if(heading.contains(admin)) home.insertBefore(admin,next);
+   };
+   document.addEventListener('coco:page',placeAdmin);
+   placeAdmin();
+  }
   const observer=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node.id==='_barcodeModal'){
    const box=node.querySelector('#_barcodeBox');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',box.children[1].textContent);box.querySelector('button').focus({preventScroll:true});
   }});observer.observe(document.body,{childList:true});
@@ -45,10 +55,6 @@
  function init(){
   const routes=[],reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const boardingNotes={ko:'하우목동항행 확인 · 만선 시 조기 출발',en:'Check Haumokdong-bound ferries. Full boats may leave early.',ms:'Pastikan feri ke Haumokdong. Feri penuh boleh berlepas awal.',ja:'下牛目洞港行きか確認。満船時は早く出航します。','zh-HK':'請確認前往下牛目洞港，滿船可能提早開出。','zh-TW':'請確認前往下牛目洞港，滿船可能提早開出。'};
-  const banner=document.querySelector('#ferry-status-banner');
-  function matchCardHeight(){if(banner?.classList.contains('normal')&&banner.getBoundingClientRect().height)document.documentElement.style.setProperty('--ferry-card-height',banner.getBoundingClientRect().height+'px');}
-  if(banner)new ResizeObserver(matchCardHeight).observe(banner);
-  matchCardHeight();
   document.querySelectorAll('.mini-ferry-boat.lr,.mini-ferry-boat.rl').forEach(boat=>{
    const pill=boat.parentElement.parentElement,card=pill.closest('.fade-up');
    if(!card)return;
@@ -65,7 +71,7 @@
    const detail=timeLine.nextElementSibling;detail?.classList.add('departure-detail');
    const countdown=card.querySelector('[id^="remainMin"]')?.parentElement;countdown?.classList.add('departure-countdown');
    pill.className='departure-route';pill.removeAttribute('style');pill.dataset.localized='true';
-   pill.innerHTML='<div class="departure-ports"><div><span aria-hidden="true">⚓</span><strong class="port-seongsan"></strong></div><div><span aria-hidden="true">🏝️</span><strong class="port-udo"></strong></div></div><div class="departure-track" aria-hidden="true"><span class="departure-water"></span><span class="departure-traveler"><span class="departure-wake"></span><span class="departure-vessel"><img src="ferry-emoji.svg" alt=""></span></span></div>';
+   pill.innerHTML='<div class="departure-ports"><div><span aria-hidden="true">⚓</span><strong class="port-seongsan"></strong></div><div><span aria-hidden="true">🏝️</span><strong class="port-udo"></strong></div></div><div class="departure-track" aria-hidden="true"><span class="departure-water"></span><span class="departure-traveler"><span class="departure-wake"></span><span class="departure-vessel"><img src="sailing-ferry.webp" alt=""></span></span></div>';
    timeLayout.after(pill);
    card.querySelector('[id^=ferryBar]')?.parentElement.classList.add('departure-old-progress');
    const notice=card.querySelector('.home-harbor-notice');
