@@ -12,19 +12,44 @@ const strings={
 const words=()=>strings[window.cocoLanguage?.()||'ko'];const refreshers=[];
 function swipe(element,callback){let start;const begin=e=>{start=[e.touches[0].clientX,e.touches[0].clientY];};const end=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))callback(dx<0?1:-1);};element.addEventListener('touchstart',begin,{passive:true});element.addEventListener('touchend',end,{passive:true});}
 
-window.cocoShowPhotos=function(sources,start,title){
+window.cocoShowPhotos=function(sources,start,title,couponSides=null){
  if($('.dalkom-fullscreen')||!sources.length)return;
  const overlay=document.createElement('div');overlay.className='dalkom-fullscreen';overlay.dataset.localized='true';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',title||words().photos);
- overlay.innerHTML='<button type="button" class="dalkom-full-close">×</button><img><div class="dalkom-full-controls"><button type="button" class="full-prev">‹</button><span></span><button type="button" class="full-next">›</button></div>';
+ const count=couponSides?2:sources.length;
+ const frame=couponSides?'<div class="coupon-sheet-stage"><span class="coupon-side" data-face="front"><img></span></div>':'<img>';
+ overlay.classList.toggle('coupon-fullscreen',!!couponSides);
+ overlay.innerHTML='<button type="button" class="dalkom-full-close">×</button>'+frame+
+  '<div class="dalkom-full-controls"><button type="button" class="full-prev">‹</button><span></span><button type="button" class="full-next">›</button></div>';
+ const image=overlay.querySelector('img'),counter=overlay.querySelector('.dalkom-full-controls span');
+ const sides=overlay.querySelectorAll('.dalkom-full-controls button');
  let current=start||0,closing=false;const focus=document.activeElement,overflow=document.body.style.overflow;document.body.style.overflow='hidden';
- function draw(){overlay.querySelector('img').src=sources[current];overlay.querySelector('img').alt=(title||words().photos)+' '+(current+1);overlay.querySelector('.dalkom-full-controls span').textContent=(current+1)+' / '+sources.length;}
- function change(delta){current=(current+delta+sources.length)%sources.length;draw();}
+ if(couponSides)image.src=sources[0];
+ function draw(){
+  if(couponSides){
+   image.parentElement.dataset.face=current?'back':'front';
+   image.alt=title+' · '+couponSides[current];
+   sides.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
+   return;
+  }
+  image.src=sources[current];image.alt=(title||words().photos)+' '+(current+1);
+  counter.textContent=(current+1)+' / '+count;
+ }
+ function change(delta){current=(current+delta+count)%count;draw();}
  function finish(){overlay.remove();document.body.style.overflow=overflow;document.removeEventListener('keydown',keys);window.cocoCloseDalkom=null;focus?.focus();}
  function close(){if(closing)return;closing=true;if(window.pushPopupState)history.back();else finish();}
  function keys(e){if(e.key==='Escape')close();else if(e.key==='ArrowLeft')change(-1);else if(e.key==='ArrowRight')change(1);else if(e.key==='Tab'){const buttons=[...overlay.querySelectorAll('button:not(:disabled)')],i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus();}}
  const x=overlay.querySelector('.dalkom-full-close');x.setAttribute('aria-label',words().close);x.onclick=close;
- for(const [cls,delta,label]of [['full-prev',-1,'prev'],['full-next',1,'next']]){const b=overlay.querySelector('.'+cls);b.disabled=sources.length===1;b.setAttribute('aria-label',words()[label]);b.onclick=()=>change(delta);}
- overlay.addEventListener('click',e=>{if(e.target===overlay)close();});swipe(overlay,change);document.addEventListener('keydown',keys);document.body.append(overlay);window.cocoCloseDalkom=finish;window.pushPopupState?.();draw();x.focus();
+ sides.forEach((button,i)=>{
+  if(couponSides){
+   button.textContent=couponSides[i];
+   button.onclick=()=>{current=i;draw();};
+  }else{
+   button.disabled=count===1;
+   button.setAttribute('aria-label',i?words().next:words().prev);
+   button.onclick=()=>change(i?1:-1);
+  }
+ });
+ overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('coupon-sheet-stage'))close();});swipe(overlay,change);document.addEventListener('keydown',keys);document.body.append(overlay);window.cocoCloseDalkom=finish;window.pushPopupState?.();draw();x.focus();
 };
 
 function setupFoodGalleries(){

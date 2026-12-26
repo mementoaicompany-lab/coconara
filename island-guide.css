@@ -197,6 +197,37 @@ html[lang=ko] :is(#page-dalkom, #page-latte, #page-hundert) { word-break: keep-a
   z-index: 2;
 }
 .island-ticket img { display: block; width: 100%; height: auto; }
+/* The print sheet is 1434 × 1056. Each face occupies 654 × 926 from y=86.
+   Show the supplied pixels directly without the printer's margin or captions. */
+.coupon-side { display: block; }
+.coupon-side[data-face] {
+  position: relative;
+  aspect-ratio: 654 / 926;
+  overflow: hidden;
+  background: #f9e7d7;
+}
+.coupon-side[data-face] > img,
+.paper-view .coupon-side[data-face] > #dal-coupon-photo {
+  position: absolute;
+  display: block;
+  top: calc(-86 / 926 * 100%);
+  left: calc(-41 / 654 * 100%);
+  width: calc(1434 / 654 * 100%) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+.coupon-side[data-face="back"] > img { left: calc(-740 / 654 * 100%); }
+.island-ticket.is-duplex {
+  width: min(33%, 182px);
+  top: 50%;
+  border-width: 2px;
+  border-radius: 5px;
+}
 @media(prefers-reduced-motion:no-preference){
   .island-story.is-moving .island-ticket:not([hidden]) { animation: show-paper .64s cubic-bezier(.22,.8,.25,1) both; }
   .island-story.is-moving .island-ticket:not([hidden])::after {
@@ -278,8 +309,9 @@ html[lang=ko] :is(#page-dalkom, #page-latte, #page-hundert) { word-break: keep-a
   cursor: zoom-in;
   padding: 0;
 }
-.paper-view #dal-coupon-photo { width: 100% !important; max-width: 100%; margin-inline: auto; display: block; height: auto; border-radius: 8px; box-shadow: 0 3px 11px #41162915; }
-.paper-view span { display: inline-block; font-size: 13px; padding-top: 8px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.paper-view > .coupon-side { width: min(100%, 154px); margin-inline: auto; border-radius: 5px; box-shadow: 0 3px 11px #41162915; }
+.paper-view .coupon-side:not([data-face]) #dal-coupon-photo { width: 100% !important; height: auto; display: block; border-radius: 5px; }
+.paper-view .coupon-open-label { display: inline-block; font-size: 13px; padding-top: 8px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
 .paper-explainer p { margin: 0; line-height: 1.55; font-size: 14px; font-weight: 600; color: var(--island-text); }
 .paper-explainer .coupon-funding { margin: 9px 0 0; font-weight: 750; font-size: 13px; color: var(--island-roast); }
 .paper-explainer .coupon-funding strong { display: block; font-size: clamp(14px, 3.75vw, 17px); color: var(--island-berry); font-weight: 850; }
@@ -553,6 +585,56 @@ body #giftFab > span:last-child { font-size: 13px !important; }
   .header .header-text p { font-size: 11px !important; }
 }
 .dalkom-fullscreen .dalkom-full-controls:has(.full-next:disabled) { display: none; }
+
+/* Full-size coupon with the front selected first. Keep the buttons clear of the QR code. */
+.coupon-fullscreen {
+  padding: calc(64px + env(safe-area-inset-top, 0px)) 12px calc(84px + env(safe-area-inset-bottom, 0px));
+}
+.coupon-fullscreen .dalkom-full-close { top: calc(10px + env(safe-area-inset-top, 0px)); }
+.coupon-sheet-stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: size;
+}
+.coupon-sheet-stage .coupon-side {
+  width: min(100%, 654px, calc((100vh - 148px) * 654 / 926));
+  width: min(100%, 654px, calc(100cqh * 654 / 926));
+  border-radius: 4px;
+  box-shadow: 0 8px 24px #0003;
+}
+.coupon-fullscreen .dalkom-full-controls {
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  gap: 6px;
+}
+.coupon-fullscreen .dalkom-full-controls span { display: none; }
+.coupon-fullscreen .dalkom-full-controls button {
+  width: auto;
+  min-width: 96px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.coupon-fullscreen .dalkom-full-controls button[aria-pressed="true"] {
+  color: var(--island-ink);
+  background: #fff;
+}
+.coupon-fullscreen button:focus-visible { outline: 3px solid #ffd791; outline-offset: 3px; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .coupon-fullscreen { padding: 8px max(118px, env(safe-area-inset-right, 0px)) 8px 8px; }
+  .coupon-fullscreen .dalkom-full-controls {
+    flex-direction: column;
+    left: auto;
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: 20px;
+  }
+  .coupon-fullscreen .dalkom-full-controls button { padding-inline: 10px; }
+}
 
 /* Use in-flow shortcuts above the timetable and below the map, clear of times and pins. */
 #page-home .harbor-heading {

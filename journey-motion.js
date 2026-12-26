@@ -25,15 +25,22 @@ function setupCouponStory(text){
  if(!shot||!photo)return;
  const stage=shot.closest('.island-story'), steps=stage.querySelector('.island-chapters');
  const caption=stage.querySelector('.island-caption'), proof=$('.paper-view');
- const enlarge=()=>window.cocoShowPhotos?.([photo.src],0,text().couponZoom);
+ const hasBothSides=()=>photo.parentElement.dataset.face==='front';
+ const enlarge=()=>window.cocoShowPhotos?.([photo.src],0,text().couponZoom,hasBothSides()?text().couponSides:null);
  // A live copy of the real coupon keeps the counter animation in sync with admin edits.
  const ticket=document.createElement('button');
  ticket.className='island-ticket';
  ticket.type='button';
- ticket.innerHTML='<img alt="">';
+ ticket.innerHTML='<span class="coupon-side"><img alt="" loading="lazy"></span>';
  ticket.hidden=true;
  shot.append(ticket);
- const syncCoupon=()=>{ticket.firstChild.src=photo.src;};
+ const syncCoupon=()=>{
+  const face=ticket.firstElementChild;
+  if(hasBothSides())face.dataset.face='front';
+  else face.removeAttribute('data-face');
+  ticket.classList.toggle('is-duplex',hasBothSides());
+  face.querySelector('img').src=photo.src;
+ };
  new MutationObserver(syncCoupon).observe(photo,{attributes:true,attributeFilter:['src']});
  syncCoupon();
  ticket.onclick=proof.onclick=()=>{
@@ -57,7 +64,7 @@ function setupCouponStory(text){
  });
  function refresh(){
   const c=text();
-  proof.querySelector('span').textContent=c.couponZoom;
+  proof.querySelector('.coupon-open-label').textContent=c.couponZoom;
   ticket.setAttribute('aria-label',c.couponZoom);
   steps.setAttribute('aria-label',c.art);
   buttons.forEach((b,i)=>{
