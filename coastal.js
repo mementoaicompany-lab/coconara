@@ -11,32 +11,36 @@ const copy={
 };
 const words=()=>copy[window.cocoLanguage?.()||'ko'];
 const refreshers=[];
-const coupleLabels={ko:'커플이 각자 코코 1인승 한 대씩 타고 우도 해안도로를 달리는 모습',en:'A couple each riding their own one-seat Coco along the Udo coast',ms:'Pasangan masing-masing menunggang Coco satu tempat duduk di pesisir Udo','zh-HK':'情侶各自駕駛一輛單人座 Coco，沿牛島海岸行駛','zh-TW':'情侶各自駕駛一輛單人座 Coco，沿牛島海岸行駛',ja:'それぞれ1人乗りココに乗って牛島の海岸を走るカップル'};
-
 function setupVehicles(){
- $$('.vehicle-stage').forEach((stage,index)=>{
-  const coast=document.createElement('div');coast.className='vehicle-coast';coast.setAttribute('aria-hidden','true');stage.prepend(coast);
-  const sprite=stage.querySelector('.vehicle-sprite'),couple=stage.dataset.vehicle==='scooter';let scene=stage;
-  if(couple){
-   stage.classList.add('couple-stage');scene=document.createElement('div');scene.className='couple-scene';stage.prepend(scene);scene.append(coast,sprite);
-   sprite.src='coco-couple-coast.png?v=19.1';sprite.width=1536;sprite.height=1024;sprite.classList.add('couple-scene-image');
-   const wheels=document.createElement('div');wheels.className='couple-wheel-details';wheels.setAttribute('aria-hidden','true');
-   [[16.2,75.6,5.2,9.6],[41.8,78.6,8,13.5],[55.6,75.8,5.2,9.6],[81.5,78.8,8,13.5]].forEach(([x,y,w,h])=>{const wheel=document.createElement('i');wheel.className='wheel-detail';wheel.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';wheel.innerHTML='<b></b>';wheels.append(wheel);});scene.append(wheels);
-  }else{
-   // Keep each single-vehicle transparent image and its own wheel coordinates intact.
-   const rider=document.createElement('div');rider.className='vehicle-rider';sprite.before(rider);rider.append(sprite);
-   const wheels=document.createElement('div');wheels.className='vehicle-wheel-details';wheels.setAttribute('aria-hidden','true');wheels.innerHTML='<i class="wheel-detail wheel-rear"><b></b></i><i class="wheel-detail wheel-front"><b></b></i>';rider.append(wheels);
+ const player=$('#training-player');
+ $$('.vehicle-film').forEach((stage,index)=>{
+  const film=stage.querySelector('video'),button=stage.querySelector('button'),photo=stage.querySelector('img');
+  let visible=false,failed=false;
+  function refresh(){
+   const paused=stage.classList.contains('motion-paused');
+   photo.alt=words().vehicles[index];
+   button.setAttribute('aria-label',words()[paused?'play':'pause']+' · '+photo.alt);
+   button.setAttribute('aria-pressed',String(paused));
+   if(failed||!visible||paused||player?.open){film.pause();return;}
+   if(!film.hasAttribute('src'))film.src=film.dataset.src;
+   film.muted=true;
+   film.play().catch(error=>{
+    if(error.name==='NotAllowedError')stage.classList.add('motion-paused');
+   });
   }
-  const ground=document.createElement('div');ground.className='vehicle-road-surface';ground.setAttribute('aria-hidden','true');ground.innerHTML='<div class="road-grain"></div><div class="road-dashes"></div>';scene.append(ground);
-  const wind=document.createElement('div');wind.className='vehicle-wind';wind.setAttribute('aria-hidden','true');wind.innerHTML='<i></i><i></i><i></i>';scene.append(wind);
-  const bubble=document.createElement('div');bubble.className='vehicle-speech';bubble.dataset.localized='true';scene.append(bubble);
-  if(couple){const second=bubble.cloneNode();second.classList.add('vehicle-speech-second');scene.append(second);}
-  let visible=false;
-  function refresh(){stage.querySelectorAll('.vehicle-speech').forEach(b=>b.textContent=words().vehicles[{scooter:0,fami:1,open:2}[stage.dataset.vehicle]]);if(couple)sprite.alt=coupleLabels[window.cocoLanguage?.()||'ko'];const paused=stage.classList.contains('motion-paused');stage.style.setProperty('--coastal-motion',paused||!visible||document.hidden||!$('#page-coconara').classList.contains('active')?'paused':'running');}
-  new MutationObserver(refresh).observe(stage,{attributes:true,attributeFilter:['class']});
-  new MutationObserver(refresh).observe($('#page-coconara'),{attributes:true,attributeFilter:['class']});
+  film.addEventListener('playing',()=>film.classList.add('is-ready'),{once:true});
+  film.addEventListener('error',()=>{
+   failed=true;
+   film.classList.remove('is-ready');
+   button.hidden=true;
+  });
+  button.hidden=false;
+  // The global motion control in reset.js owns the user's pause setting.
+  const observer=new MutationObserver(refresh);
+  observer.observe(stage,{attributes:true,attributeFilter:['class']});
+  if(player)observer.observe(player,{attributes:true,attributeFilter:['open']});
   window.cocoObserveMotion(stage,inView=>{visible=inView;refresh();});
-  document.addEventListener('visibilitychange',refresh);refreshers.push(refresh);refresh();
+  refreshers.push(refresh);
  });
 }
 
