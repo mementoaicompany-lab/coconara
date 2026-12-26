@@ -60,7 +60,7 @@ function setupFerryStatus(){
  scene.dataset.film='crossing';
  scene.dataset.localized='true';
  scene.hidden=true;
- scene.innerHTML='<img class="island-poster" loading="lazy" decoding="async" width="768" height="432" src="scenes/crossing.webp" alt=""><small class="island-credit" data-choice-copy="fleetNotice">AI 연출</small><strong class="harbor-message" data-choice-copy="ferryBubble">코코나라는 하우목동항!</strong>';
+ scene.innerHTML='<img class="island-poster" loading="lazy" decoding="async" width="768" height="432" src="scenes/crossing.webp" alt=""><strong class="harbor-message" data-choice-copy="ferryBubble">코코나라는 하우목동항!</strong>';
  banner.append(scene);
  const badge=$('#fsb-badge');
  badge.dataset.localized='true';

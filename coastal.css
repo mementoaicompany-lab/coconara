@@ -6,9 +6,7 @@
 .vehicle-film>img,.vehicle-film>video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;pointer-events:none}
 .vehicle-film>video{opacity:0;transition:opacity .18s}
 .vehicle-film>video.is-ready{opacity:1}
-.vehicle-film-note,.vehicle-film .motion-toggle{position:absolute;color:white;background:rgba(17,36,38,.71);border:1px solid #ffffff38}
-.vehicle-film-note{left:12px;bottom:12px;padding:3px 8px;font-size:11px;line-height:1.45;font-weight:600;border-radius:6px;letter-spacing:.01em}
-.vehicle-film .motion-toggle{top:10px;right:10px;bottom:auto;width:42px;height:42px;border-radius:50%;font-size:0;cursor:pointer;padding:0}
+.vehicle-film .motion-toggle{position:absolute;color:white;background:rgba(17,36,38,.71);border:1px solid #ffffff38;top:10px;right:10px;bottom:auto;width:42px;height:42px;border-radius:50%;font-size:0;cursor:pointer;padding:0}
 .vehicle-film .motion-toggle[hidden],.vehicle-film .motion-toggle span{display:none}
 .vehicle-film .motion-toggle:before{content:"";display:block;width:5px;height:13px;box-sizing:content-box;margin:auto;border:solid #fff;border-width:0 3px}
 .vehicle-film.motion-paused .motion-toggle:before{width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:white;transform:translateX(1px)}

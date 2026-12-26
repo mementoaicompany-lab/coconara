@@ -30,24 +30,12 @@
 }
 .island-film > video { opacity: 0; }
 .island-film.is-playing > video { opacity: 1; }
-.island-credit, .island-toggle {
+.island-toggle {
   position: absolute;
   z-index: 3;
   background: rgb(12 34 29 / 72%);
   color: white;
   border: 1px solid #ffffff38;
-}
-.island-credit {
-  bottom: 10px;
-  left: 12px;
-  font-size: 11px;
-  line-height: 1.5;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 6px;
-  pointer-events: none;
-}
-.island-toggle {
   right: 10px;
   top: 10px;
   cursor: pointer;

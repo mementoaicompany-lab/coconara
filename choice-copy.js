@@ -118,7 +118,6 @@ window.COCO_CHOICE_COPY={
     "routeLeaving": "우도 나오실 때",
     "nextSailing": "다음 배 출항 시간",
     "sailingInfo": "운항 안내",
-    "fleetNotice": "AI 연출",
     "openColor": "신형 오픈카는 분홍색 한 가지입니다. 영상은 참고용입니다."
   },
   "en": {
@@ -240,7 +239,6 @@ window.COCO_CHOICE_COPY={
     "routeLeaving": "When leaving Udo",
     "nextSailing": "Next ferry departure",
     "sailingInfo": "Service information",
-    "fleetNotice": "AI visual",
     "openColor": "The new model is available only in pink. The video is for reference."
   },
   "ms": {
@@ -362,7 +360,6 @@ window.COCO_CHOICE_COPY={
     "routeLeaving": "Dari Udo",
     "nextSailing": "Pelepasan feri seterusnya",
     "sailingInfo": "Maklumat perkhidmatan",
-    "fleetNotice": "Visual AI",
     "openColor": "Model baharu hanya tersedia dalam warna merah jambu. Video ini untuk rujukan sahaja."
   },
   "zh-HK": {
@@ -484,7 +481,6 @@ window.COCO_CHOICE_COPY={
     "routeLeaving": "離開牛島",
     "nextSailing": "下一班開船時間",
     "sailingInfo": "航班資訊",
-    "fleetNotice": "AI 示意圖",
     "openColor": "新款開篷車只有粉紅色，影片只供參考。"
   },
   "zh-TW": {
@@ -606,7 +602,6 @@ window.COCO_CHOICE_COPY={
     "routeLeaving": "離開牛島",
     "nextSailing": "下一班開船時間",
     "sailingInfo": "航班資訊",
-    "fleetNotice": "AI 示意圖",
     "openColor": "新款敞篷車僅提供粉紅色，影片僅供參考。"
   },
   "ja": {
@@ -728,7 +723,6 @@ window.COCO_CHOICE_COPY={
     "routeLeaving": "牛島から帰るとき",
     "nextSailing": "次のフェリー出航時刻",
     "sailingInfo": "運航案内",
-    "fleetNotice": "AIイメージ",
     "openColor": "新型のオープンカーはピンクのみです。映像はイメージです。"
   }
 }
