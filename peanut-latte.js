@@ -13,7 +13,7 @@
   function revealSelected(){
    const current=document.querySelector('.tab-bar [aria-current="page"]');
    if(!current)return;
-   if(!current.matches('[data-page="dalkom"], [data-page="latte"]')){
+   if(!current.matches('[data-page="dalkom"], [data-page="latte"], [data-page="broadcast"]')){
     current.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
     return;
    }
@@ -46,7 +46,7 @@
   window.addEventListener('popstate',()=>requestAnimationFrame(revealSelected));
   document.addEventListener('visibilitychange',visibility);
   // A direct hash visit selects the page before mobile navigation is set up.
-  const initial=document.querySelector('#page-dalkom.active, #page-latte.active');
+  const initial=document.querySelector('#page-dalkom.active, #page-latte.active, #page-broadcast.active');
   if(initial)requestAnimationFrame(()=>{
    if(!initial.classList.contains('active'))return;
    revealSelected();

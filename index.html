@@ -676,7 +676,7 @@ body.admin-mode .dalkom-edit-btn { display:block; }
 <link rel="stylesheet" href="reset.css?v=27.1">
 <link rel="stylesheet" href="mobile.css?v=dalkom-1">
 <link rel="stylesheet" href="experience.css?v=27.1">
-<link rel="stylesheet" href="motion.css?v=27.1">
+<link rel="stylesheet" href="motion.css?v=inline-1">
 <link rel="stylesheet" href="coastal.css?v=coast-2">
 <link rel="stylesheet" href="ferry-admin.css?v=20261109-google">
 <link rel="stylesheet" href="road-map.css?v=27.1">
@@ -707,7 +707,7 @@ body.admin-mode .dalkom-edit-btn { display:block; }
 
 <link rel="stylesheet" href="training/guide.css?v=20261214-film2">
 <link rel="stylesheet" href="island-guide.css?v=dalkom-1">
-<link rel="stylesheet" href="dalkom/showcase.css?v=dalkom-6">
+<link rel="stylesheet" href="dalkom/showcase.css?v=inline-1">
 <!-- Search metadata: public guide, existing content and layout preserved. -->
 <meta name="description" content="제주도 우도 여행 전 확인할 성산항·하우목동항 배시간, 전기차·스쿠터 면허와 탑승 조건, 종일 이용 반납시간을 안내합니다. 코코나라 위치와 달콤아재·훈데르트 제휴 혜택도 확인하세요.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -3455,45 +3455,63 @@ window.addEventListener('load', function() {
 </div>
 </div>
 
-<div class="page" id="page-broadcast"><div class="scroll-content"><header class="broadcast-intro"><h1 class="" data-choice-copy="broadcastTab" data-localized="true">방송출연</h1><p class="" data-choice-copy="broadcastIntro" data-localized="true">방송에서 만난 코코나라와 우도의 여행지</p></header><section class="broadcast-group"><h2 class="" data-choice-copy="broadcastCoco" data-localized="true">🛵 코코나라</h2><div class="fade-up" style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:14px;padding:16px;">
-    
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;">
-        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/LL6ttvVLf5Y?autoplay=0&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
-      </div>
-      <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;">
-        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/BNVmAGXITRU?autoplay=0&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
-      </div>
-    </div>
-  </div></section><section class="broadcast-group"><h2 class="" data-choice-copy="broadcastDalkom" data-localized="true">🍦 달콤아재</h2><div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:14px;padding:14px;">
-    
-    
-    <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;">
-      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/FG131M6h0a0?autoplay=0&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
-    </div>
-  </div></section><section class="broadcast-group"><h2 class="" data-choice-copy="broadcastPark" data-localized="true">🎨 훈데르트 바서파크</h2><div style="background:white;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:10px;" class="fade-up">
-    
-    <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;">
-      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/vKZj43kMQ-c?autoplay=0&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
-    </div>
-  </div></section><section class="broadcast-group"><h2 class="" data-choice-copy="broadcastCafe" data-localized="true">☕ 훈데르트 윈즈카페</h2><div style="background:white;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:14px;" class="fade-up">
-    <div style="font-size:12px;color:#888;margin-bottom:10px;">성산일출봉 오션뷰</div>
-    <div style="border-radius:12px;overflow:hidden;aspect-ratio:16/9;">
-      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/iV_VAbLMJJ0?autoplay=0&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
-    </div>
-  </div></section></div></div>
+<div class="page" id="page-broadcast">
+  <div class="scroll-content">
+    <header class="broadcast-intro">
+      <h1 data-choice-copy="broadcastTab" data-localized="true">방송출연</h1>
+      <p data-choice-copy="broadcastIntro" data-localized="true">방송에서 만난 코코나라와 우도의 여행지</p>
+    </header>
+    <section class="broadcast-group">
+      <h2 id="tv-Coco" data-choice-copy="broadcastCoco" data-localized="true">🛵 코코나라</h2>
+      <figure>
+        <figcaption><span id="tv-change-days" data-choice-copy="broadcastChange" data-localized="true">체인지 데이즈 시즌 2</span><time datetime="PT119S">1:59</time></time></figcaption>
+        <video controls muted playsinline preload="none" width="1280" height="720" aria-labelledby="tv-Coco tv-change-days"
+               poster="broadcast/change-days.webp" src="broadcast/change-days.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><span id="tv-exchange" data-choice-copy="broadcastExchange" data-localized="true">환승연애 시즌 3</span><time datetime="PT59S">0:59</time></time></figcaption>
+        <video controls muted playsinline preload="none" width="1280" height="720" aria-labelledby="tv-Coco tv-exchange"
+               poster="broadcast/exchange.webp" src="broadcast/exchange.mp4"></video>
+      </figure>
+    </section>
+    <section class="broadcast-group">
+      <h2 id="tv-Dalkom" data-choice-copy="broadcastDalkom" data-localized="true">🍦 달콤아재</h2>
+      <figure>
+        <figcaption><span id="tv-dalkom" data-choice-copy="broadcastCream" data-localized="true">안녕 우도 쿠키와 수제 아이스크림</span><time datetime="PT66S">1:06</time></time></figcaption>
+        <video controls muted playsinline preload="none" width="1280" height="720" aria-labelledby="tv-Dalkom tv-dalkom"
+               poster="broadcast/dalkom.webp" src="broadcast/dalkom.mp4"></video>
+      </figure>
+    </section>
+    <section class="broadcast-group">
+      <h2 id="tv-Park" data-choice-copy="broadcastPark" data-localized="true">🎨 훈데르트 바서파크</h2>
+      <figure>
+        <figcaption><span id="tv-park" data-choice-copy="broadcastShow" data-localized="true">프리한19 · 335회</span><time datetime="PT234S">3:54</time></figcaption>
+        <video controls muted playsinline preload="none" width="1280" height="720" aria-labelledby="tv-Park tv-park"
+               poster="broadcast/park.webp" src="broadcast/park.mp4"></video>
+      </figure>
+    </section>
+    <section class="broadcast-group">
+      <h2 id="tv-Cafe" data-choice-copy="broadcastCafe" data-localized="true">☕ 훈데르트 윈즈카페</h2>
+      <figure>
+        <figcaption><span id="tv-winds" data-choice-copy="broadcastView" data-localized="true">성산일출봉 오션뷰</span><time datetime="PT20S">0:20</time></figcaption>
+        <video controls muted playsinline preload="none" width="1280" height="720" aria-labelledby="tv-Cafe tv-winds"
+               poster="broadcast/winds.webp" src="broadcast/winds.mp4"></video>
+      </figure>
+    </section>
+  </div>
+</div>
 <!-- ===== 달콤아재 겨울 한정 우도땅콩라떼 ===== -->
 <section class="page" id="page-latte" aria-labelledby="latte-title" data-localized="true">
+  <div class="dal-program" data-playlist="latte">
+    <div class="island-film dal-reel" data-film="latte">
+      <img class="island-poster" src="dalkom/cup.webp?v=portrait-1" width="720" height="1280" decoding="async" loading="lazy" alt="">
+      <a class="dal-film-link" href="dalkom/cream-latte.mp4?v=portrait-1" data-guide="cream-latte" data-portrait data-silent data-dal-film>
+        <time datetime="PT12S">0:12</time><span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span>
+      </a>
+    </div>
+  </div>
   <div class="latte-content">
     <article class="latte-story">
-      <div class="dal-program" data-playlist="latte">
-        <div class="island-film dal-reel" data-film="latte">
-          <img class="island-poster" src="dalkom/cup.webp?v=portrait-1" width="720" height="1280" decoding="async" loading="lazy" alt="">
-          <a class="dal-film-link" href="dalkom/cream-latte.mp4?v=portrait-1" data-guide="cream-latte" data-portrait data-silent data-dal-film>
-            <time datetime="PT12S">0:12</time><span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span>
-          </a>
-        </div>
-      </div>
       <header class="latte-heading">
         <div class="latte-brand-line"><span data-latte-copy="brand">달콤아재</span> <span class="latte-season"><span data-latte-copy="season">겨울 한정</span></span></div>
         <div class="latte-title-line">
@@ -3524,15 +3542,16 @@ window.addEventListener('load', function() {
 </section>
 
 <!-- ===== 달콤아재 페이지 ===== -->
-<div class="page" id="page-dalkom"><div class="scroll-content"><section class="dalkom-welcome">
-    <div class="dal-program" data-playlist="shop" data-localized="true">
-      <div class="island-film dal-reel" data-localized="true">
-        <img class="island-poster" src="dalkom/peanut.webp" alt="" loading="lazy" decoding="async">
-        <a class="dal-film-link" href="dalkom/hello-udo.mp4" data-guide="hello-udo" data-portrait data-dal-film>
-          <time datetime="PT30S">0:30</time><span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span>
-        </a>
-      </div>
+<div class="page" id="page-dalkom">
+  <div class="dal-program" data-playlist="shop" data-localized="true">
+    <div class="island-film dal-reel" data-localized="true">
+      <img class="island-poster" src="dalkom/peanut.webp" alt="" loading="lazy" decoding="async">
+      <a class="dal-film-link" href="dalkom/hello-udo.mp4" data-guide="hello-udo" data-portrait data-dal-film>
+        <time datetime="PT30S">0:30</time><span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span>
+      </a>
     </div>
+  </div>
+  <div class="scroll-content"><section class="dalkom-welcome">
     <header class="shop-heading">
       <div>
         <h2>우도 달콤아재</h2>
@@ -4846,16 +4865,16 @@ window.addEventListener('load', initHundert);
 <script src="translations.js?v=27.1"></script>
 <script src="reset.js?v=20261112-seo"></script>
 <script src="mobile.js?v=dalkom-1"></script>
-<script src="story-motion.js?v=dalkom-6"></script>
+<script src="story-motion.js?v=inline-1"></script>
 <script src="journey-copy.js?v=27.1"></script>
 <script src="journey-motion.js?v=dalkom-4"></script>
 <script src="experience.js?v=paper-1"></script>
-<script src="motion.js?v=dalkom-1"></script>
+<script src="motion.js?v=inline-1"></script>
 <script src="coastal.js?v=coast-1"></script>
 <script src="ferry-config.js?v=27.1"></script>
 <script src="ferry-admin.js?v=20261109-google"></script>
 <script src="ferry-schedule.js?v=27.1"></script>
-<script src="choice-copy.js?v=coast-2"></script>
+<script src="choice-copy.js?v=inline-1"></script>
 <script src="d3.v7.min.js"></script>
 <script src="road-data.js?v=dalkom-1"></script>
 <script src="road-map-i18n.js?v=27.1"></script>
@@ -4909,7 +4928,7 @@ window.addEventListener('load', initHundert);
     </div></dialog>
 <script src="flow.js?v=coast-1"></script>
 <script src="peanut-latte-copy.js?v=dalkom-5"></script>
-<script src="peanut-latte.js?v=dalkom-6"></script>
+<script src="peanut-latte.js?v=inline-1"></script>
 <script src="dalkom/showcase.js?v=dalkom-6"></script>
 </body>
 </html>

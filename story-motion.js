@@ -4,7 +4,7 @@
   const copy = () => window.COCO_JOURNEY_COPY[window.cocoLanguage?.() || 'ko'] || window.COCO_JOURNEY_COPY.ko;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Select a single inline film on the two dessert pages. Exclude the sticky
+  // Select one inline film on the active page. Exclude the sticky
   // navigation, and let a deliberate play request win until it leaves view.
   const reels = [];
   const nav = document.querySelector('.tab-bar');
@@ -12,7 +12,7 @@
   let current = null, preferred = null, queued = false;
   function chooseReel(request) {
     if (request) preferred = request;
-    const active = document.querySelector('#page-dalkom.active, #page-latte.active');
+    const active = document.querySelector('#page-dalkom.active, #page-latte.active, #page-broadcast.active');
     let best = null, score = 0;
     if (active && !document.hidden && !modal.open && !document.querySelector('.dalkom-fullscreen')) {
       const vp = window.visualViewport;
@@ -20,16 +20,25 @@
       const bottom = (vp?.offsetTop || 0) + (vp?.height || innerHeight);
       const height = bottom - top;
       if (height <= 0) return stopReels();
+      const atEnd = bottom + scrollY >= document.documentElement.scrollHeight - 2;
+      const full = document.fullscreenElement || document.webkitFullscreenElement;
+      const expanded = full || clips.find(clip => clip.webkitDisplayingFullscreen);
       for (const reel of reels) {
-        if (active !== reel.page || (!reel.canPlay() && request !== reel)) continue;
+        if (active !== reel.page || (expanded && expanded !== reel.stage)) continue;
+        if (!reel.canPlay() && request !== reel) continue;
+        if (expanded) { best = reel; break; }
         const r = reel.stage.getBoundingClientRect();
         const shown = Math.min(bottom, r.bottom) - Math.max(top, r.top);
         if (shown <= 0 || !r.width) continue;
         const ratio = shown / Math.min(r.height, height);
         if (reel === preferred && (ratio >= .25 || reel === request)) { best = reel; break; }
-        if (ratio < .2) continue;
-        const distance = Math.abs((r.top + r.bottom - top - bottom) / (2 * height));
-        const rank = ratio - distance * .4 + (current === reel ? .05 : 0);
+        if (ratio < (active === broadcast ? .4 : .2)) continue;
+        // When several clips fit, prefer the first on entry and the last
+        // at the bottom. In between, favour the centre of the visible area.
+        const distance = Math.abs(r.top + r.bottom - top - bottom) / (2 * height);
+        let rank = ratio - distance * .4 + (current === reel ? .05 : 0);
+        if (reel.stage === firstClip && r.top >= top && ratio >= .95) rank += .3;
+        if (reel.stage === lastClip && atEnd) rank += .4;
         if (rank > score) { best = reel; score = rank; }
       }
     }
@@ -59,6 +68,58 @@
   document.addEventListener('coco:photos', () => chooseReel());
   document.addEventListener('visibilitychange', () => document.hidden ? stopReels() : requestUpdate());
   new MutationObserver(() => chooseReel()).observe(modal, {attributes: true, attributeFilter: ['open']});
+
+  // A native player can be started, paused or unmuted using browser controls.
+  // Keep a paused clip in its slot until the visitor scrolls to another one.
+  function mountBroadcast(video) {
+    const page = video.closest('.page');
+    let manualPause = false, attempted = false;
+    const reel = {
+      page, stage: video,
+      canPlay: () => !video.error && !video.ended,
+      suspend() {
+        attempted = false;
+        video.pause();
+        video.muted = true;
+      },
+      sync() {
+        if (manualPause || attempted || !video.paused) return;
+        attempted = true;
+        video.muted = true;
+        // A browser that blocks autoplay still exposes the native play button.
+        video.play().catch(() => {});
+      }
+    };
+    reels.push(reel);
+    video.addEventListener('play', () => {
+      if (video.paused) return;
+      if (document.hidden || !page.classList.contains('active')) return reel.suspend();
+      if (!attempted || manualPause || current !== reel) {
+        manualPause = false;
+        chooseReel(reel);
+        if (current !== reel) reel.suspend();
+      }
+    });
+    video.addEventListener('pause', () => {
+      if (current === reel && !document.hidden && video.paused && !video.ended && !video.seeking) {
+        manualPause = true;
+      }
+    });
+    video.addEventListener('ended', requestUpdate);
+    video.addEventListener('error', requestUpdate);
+    video.addEventListener('webkitbeginfullscreen', requestUpdate);
+    video.addEventListener('webkitendfullscreen', requestUpdate);
+  }
+  const broadcast = document.getElementById('page-broadcast');
+  const clips = Array.from(broadcast?.querySelectorAll('video') || []);
+  const firstClip = clips[0], lastClip = clips[clips.length - 1];
+  if (clips.length) {
+    clips.forEach(mountBroadcast);
+    new MutationObserver(requestUpdate).observe(broadcast, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('fullscreenchange', requestUpdate);
+    document.addEventListener('webkitfullscreenchange', requestUpdate);
+    requestUpdate();
+  }
 
   function mount(stage, options = {}) {
     const { title, posters, onFrame, onPlayback } = options;
