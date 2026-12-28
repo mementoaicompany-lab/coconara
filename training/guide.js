@@ -94,8 +94,12 @@
       dialog.returnValue = '';
       dialog.showModal();
       window.pushPopupState?.();
+      const inline = link.closest('.dal-reel')?.querySelector('video');
+      inline?.pause();
+      video.loop = Boolean(inline);
+      video.muted = inline ? inline.muted : false;
       video.src = link.href;
-      const elapsed = positions.get(link.dataset.guide);
+      const elapsed = inline?.currentTime ?? positions.get(link.dataset.guide);
       if (elapsed) video.currentTime = elapsed;
       video.play().catch(() => {
         // Native controls remain available if the browser requires another tap.
@@ -119,7 +123,10 @@
   });
   dialog.addEventListener('close', () => {
     if (!active) return;
-    if (video.ended) positions.delete(active.dataset.guide);
+    const inline = active.closest('.dal-reel')?.querySelector('video');
+    if (inline && inline.currentSrc === video.currentSrc && inline.readyState) {
+      inline.currentTime = video.ended ? 0 : video.currentTime;
+    } else if (video.ended) positions.delete(active.dataset.guide);
     else if (video.currentTime > 0) positions.set(active.dataset.guide, video.currentTime);
     video.pause();
     dialog.classList.remove('is-portrait');

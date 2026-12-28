@@ -43,10 +43,7 @@ function setupCouponStory(text){
  };
  new MutationObserver(syncCoupon).observe(photo,{attributes:true,attributeFilter:['src']});
  syncCoupon();
- ticket.onclick=proof.onclick=()=>{
-  if(!shot.querySelector('.island-toggle').hidden)player.pause();
-  enlarge();
- };
+ ticket.onclick=proof.onclick=enlarge;
  const notes=text().captions.map(()=>{
   const note=document.createElement('span');
   caption.append(note);

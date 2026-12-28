@@ -8,7 +8,7 @@
   };
   const copy = {
     ko: {
-      watch: '영상 보기', intro: '소개 영상', browse: '메뉴 보기', album: '달콤아재 둘러보기', benefit: '20% 쿠폰',
+      volume: ['소리 켜기', '소리 끄기'], expand: '영상 크게 보기', browse: '메뉴 보기', album: '달콤아재 둘러보기', benefit: '20% 쿠폰',
       menu: '메뉴', gift: '마그넷', place: '매장과 바다',
       prev: '이전 사진', next: '다음 사진', pause: '자동 넘김 멈추기', play: '자동 넘김 재생', zoom: '사진 크게 보기',
       films: { 'hello-udo': '우도 달콤아재', winter: '겨울 한정 땅콩크림 라떼', 'two-flavours': '우도땅콩과 한라봉', 'little-udo': '나무로 만든 작은 우도', 'by-the-sea': '하고수동 해변 앞 매장' },
@@ -26,7 +26,7 @@
       inside: ['매장 안쪽과 기념품', '창가 맞은편 진열대에서 우도 마그넷을 골라 보세요.']
     },
     en: {
-      watch: 'Watch', intro: 'Watch', browse: 'View menu', album: 'Explore Dalkom Ajae', benefit: '20% coupon',
+      volume: ['Unmute', 'Mute'], expand: 'Enlarge video', browse: 'View menu', album: 'Explore Dalkom Ajae', benefit: '20% coupon',
       menu: 'Menu', gift: 'Magnets', place: 'Shop & sea',
       prev: 'Previous photo', next: 'Next photo', pause: 'Pause slideshow', play: 'Play slideshow', zoom: 'View full photo',
       films: { 'hello-udo': 'Dalkom Ajae, Udo', winter: 'Winter peanut cream latte', 'two-flavours': 'Udo peanuts & Hallabong', 'little-udo': 'Udo in miniature', 'by-the-sea': 'At Hagosudong Beach' },
@@ -44,7 +44,7 @@
       inside: ['Inside the shop', 'Browse the Udo magnets on the shelves opposite the windows.']
     },
     ms: {
-      watch: 'Tonton', intro: 'Tonton', browse: 'Lihat menu', album: 'Terokai Dalkom Ajae', benefit: 'Kupon 20%',
+      volume: ['Buka bunyi', 'Senyapkan'], expand: 'Besarkan video', browse: 'Lihat menu', album: 'Terokai Dalkom Ajae', benefit: 'Kupon 20%',
       menu: 'Menu', gift: 'Magnet', place: 'Kedai & laut',
       prev: 'Foto sebelumnya', next: 'Foto seterusnya', pause: 'Jeda tayangan', play: 'Mainkan tayangan', zoom: 'Lihat foto penuh',
       films: { 'hello-udo': 'Dalkom Ajae di Udo', winter: 'Latte krim kacang musim sejuk', 'two-flavours': 'Kacang Udo dan Hallabong', 'little-udo': 'Miniatur Udo', 'by-the-sea': 'Di Pantai Hagosudong' },
@@ -62,7 +62,7 @@
       inside: ['Di dalam kedai', 'Pilih magnet Udo di rak bertentangan dengan tingkap.']
     },
     'zh-HK': {
-      watch: '播放影片', intro: '店舖短片', browse: '看餐牌', album: '逛逛 Dalkom Ajae', benefit: '八折優惠券',
+      volume: ['開啟聲音', '靜音'], expand: '放大影片', browse: '看餐牌', album: '逛逛 Dalkom Ajae', benefit: '八折優惠券',
       menu: '餐牌', gift: '磁石貼', place: '店舖與海景',
       prev: '上一張相片', next: '下一張相片', pause: '暫停輪播', play: '播放輪播', zoom: '放大相片',
       films: { 'hello-udo': '牛島 Dalkom Ajae', winter: '冬季限定花生忌廉鮮奶咖啡', 'two-flavours': '牛島花生與漢拏峰柑橘', 'little-udo': '木製迷你牛島', 'by-the-sea': '下高水洞海灘前的店舖' },
@@ -80,7 +80,7 @@
       inside: ['店內與紀念品', '窗戶對面的陳列架上有各款牛島磁石貼。']
     },
     'zh-TW': {
-      watch: '播放影片', intro: '店家短片', browse: '看菜單', album: '逛逛 Dalkom Ajae', benefit: '八折優惠券',
+      volume: ['開啟聲音', '靜音'], expand: '放大影片', browse: '看菜單', album: '逛逛 Dalkom Ajae', benefit: '八折優惠券',
       menu: '菜單', gift: '磁鐵', place: '店家與海景',
       prev: '上一張照片', next: '下一張照片', pause: '暫停輪播', play: '播放輪播', zoom: '放大照片',
       films: { 'hello-udo': '牛島 Dalkom Ajae', winter: '冬季限定花生奶霜拿鐵', 'two-flavours': '牛島花生與漢拏峰柑橘', 'little-udo': '木製迷你牛島', 'by-the-sea': '下高水洞海灘前的店家' },
@@ -98,7 +98,7 @@
       inside: ['店內與紀念品', '在窗戶對面的展示架挑選牛島磁鐵。']
     },
     ja: {
-      watch: '動画を見る', intro: '紹介動画', browse: 'メニューへ', album: 'Dalkom Ajaeを巡る', benefit: '20%割引券',
+      volume: ['音声をオン', 'ミュート'], expand: '動画を拡大', browse: 'メニューへ', album: 'Dalkom Ajaeを巡る', benefit: '20%割引券',
       menu: 'メニュー', gift: 'マグネット', place: 'お店と海',
       prev: '前の写真', next: '次の写真', pause: '自動再生を停止', play: '自動再生を開始', zoom: '写真を拡大',
       films: { 'hello-udo': '牛島のDalkom Ajae', winter: '冬限定のピーナッツクリームラテ', 'two-flavours': '牛島ピーナッツとハルラボン', 'little-udo': '木で作った小さな牛島', 'by-the-sea': 'ハゴスドンビーチ前のお店' },
@@ -120,7 +120,6 @@
   function init() {
     const album = document.querySelector('.dal-album');
     const controls = [...album.querySelectorAll('[data-group]')];
-    const feature = document.querySelector('.dalkom-welcome .dal-film-link');
     const strip = album.querySelector('.dal-strip');
     const stage = album.querySelector('.dal-stage');
     const expand = stage.querySelector('.dal-expand');
@@ -130,6 +129,7 @@
     const player = document.getElementById('training-player');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const local = () => copy[window.cocoLanguage?.()] || copy.ko;
+    const films = new Map();
     const photo = key => 'dalkom/' + key + '.webp';
     const caption = album.querySelector('figcaption');
     let active = 'menu', index = 0, visible = false, paused = reduced.matches, timer;
@@ -189,7 +189,10 @@
         if (b.firstChild.getAttribute('src') !== src) b.firstChild.src = src;
         b.setAttribute('aria-label', local()[items[n]][0]);
       });
-      clip.href = 'dalkom/' + film + '.mp4';
+      if (clip.dataset.guide !== film) {
+        clip.parentElement.querySelector('.island-poster').src = photo(items[0]);
+        clip.href = 'dalkom/' + film + '.mp4';
+      }
       clip.dataset.guide = film;
       translateFilm(clip);
       highlight();
@@ -199,10 +202,15 @@
       const id = link.dataset.guide;
       const title = local().films[id];
       const time = link.querySelector('time').textContent;
-      const action = link === feature ? local().intro : local().watch;
-      link.querySelector('[data-dal-text]').textContent = action;
       link.dataset.filmTitle = title;
-      link.setAttribute('aria-label', action + ' · ' + title + ' · ' + time);
+      link.setAttribute('aria-label', local().expand + ' · ' + title + ' · ' + time);
+      if (!films.has(link)) {
+        films.set(link, window.CocoFilms.mount(link.parentElement, {
+          title: () => local().films[link.dataset.guide], volume: () => local().volume
+        }));
+      } else {
+        films.get(link).changeSource();
+      }
     }
     function translate() {
       document.querySelectorAll('[data-dal-text]').forEach(el => {
@@ -210,8 +218,7 @@
       });
       stage.querySelector('.dal-prev').setAttribute('aria-label', local().prev);
       stage.querySelector('.dal-next').setAttribute('aria-label', local().next);
-      translateFilm(feature);
-      translateFilm(document.querySelector('#page-latte .dal-film-link'));
+      document.querySelectorAll('[data-dal-film]').forEach(link => { if (link !== clip) translateFilm(link); });
       choose();
     }
     function select(next) {
