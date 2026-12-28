@@ -1,35 +1,98 @@
-/* Portrait films keep their original captions. The neighbouring photo stays visible. */
-.dal-pair {
+/* One player per destination. Preserve the full height of the film captions. */
+#page-dalkom .scroll-content { padding-top: 19px; }
+#page-dalkom .shop-heading { gap: 10px; margin-bottom: 16px; }
+#page-dalkom .shop-heading h2 { font-size: clamp(22px, 6vw, 28px); }
+#page-dalkom .shop-heading p { margin: 4px 0 0; }
+html[lang=ko] :is(.shop-heading, .dal-grid, .latte-story) p {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+html[lang=ko] .dal-grid h3 { text-wrap: balance; }
+[data-playlist=shop] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(12px, 3.5vw, 20px);
+  grid-template-columns: 48% minmax(0, 1fr);
+  gap: clamp(12px, 3.4vw, 22px);
   align-items: center;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
-#page-latte .dal-pair { margin: 22px 0 0; }
-#page-dalkom .scroll-content { padding-top: 15px; }
-#page-dalkom .shop-heading, #page-latte .latte-visit {
-  flex-flow: column nowrap;
-  align-items: stretch;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+.dal-tracks {
+  --track-color: var(--island-green);
+  --track-edge: #d3e1db;
+  --track-bg: #e4f0ea;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3px, 1.5vw, 10px);
 }
-#page-dalkom .shop-heading h2 { font-size: clamp(20px, 5.5vw, 28px); }
-#page-dalkom .shop-heading p { margin: 5px 0 0; }
-#page-latte .latte-visit a { padding: 11px 6px; }
-html[lang=ko] .dal-pair p { word-break: keep-all; }
-html[lang=ko] .dal-pair :is(p, h3) { text-wrap: balance; }
-.dal-pair .dal-pair-photo {
-  display: block;
-  width: 100%;
+.dal-tracks button {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px clamp(8px, 2vw, 14px);
+  padding: clamp(7px, 1.9vw, 12px);
+  border: none;
+  border-radius: 12px;
+  min-height: 46px;
+  font: inherit;
+  line-height: 1.35;
+  color: var(--island-text);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.dal-tracks button[aria-pressed=true] {
+  color: var(--track-color);
+  background: var(--track-bg);
+}
+.dal-tracks button::before, .dal-tracks button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--track-edge);
+}
+.dal-tracks button::after {
+  background: var(--track-color);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.dal-tracks button:not([aria-pressed=true])::before,
+.dal-tracks button:not([aria-pressed=true])::after { display: none; }
+.dal-tracks img {
+  grid-row: span 2;
+  width: clamp(40px, 12vw, 74px);
   height: auto;
-  aspect-ratio: 1.36;
+  aspect-ratio: 1;
+  border-radius: 8px;
   object-fit: cover !important;
-  border-radius: 13px;
 }
-.latte-visit .dal-pair-photo { object-position: 28% center; }
-.dal-pair .dal-reel {
+.dal-tracks strong {
+  font-size: clamp(14px, 3.8vw, 18px);
+  font-weight: 750;
+  letter-spacing: -.03em;
+  align-self: end;
+  overflow-wrap: anywhere;
+}
+.dal-tracks button[aria-pressed=true] strong { font-weight: 900; }
+.dal-tracks time {
+  font-size: clamp(12px, 3vw, 14px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dal-tracks time::before {
+  content: '';
+  border: 4px solid transparent;
+  border-left: 7px solid currentColor;
+  border-right: 0;
+}
+.dal-program .dal-reel {
   aspect-ratio: 9 / 16;
   width: 100%;
   border-radius: 16px;
@@ -92,9 +155,11 @@ html[lang=ko] .dal-pair :is(p, h3) { text-wrap: balance; }
 html[lang=ko] #couponPopupBg .gift-partner-dalkom { word-break: keep-all; }
 .dal-browse {
   min-height: 44px;
+  flex: none;
+  max-width: 34%;
   border: 1px solid #b6cfc5;
   border-radius: 11px;
-  padding: 6px;
+  padding: 8px 12px;
 }
 .dal-browse svg, .dal-back svg { flex: none; }
 .dal-back span { text-decoration: underline; text-underline-offset: 4px; }
@@ -152,82 +217,47 @@ html[lang=ko] #couponPopupBg .gift-partner-dalkom { word-break: keep-all; }
   box-shadow: 0 3px 0 var(--island-green);
 }
 .dal-album figure { margin: 0; }
-.dal-stage {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #ede6db;
+/* Show each item once, then open the full set in the shared photo viewer. */
+.dal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px clamp(12px, 3.4vw, 20px);
 }
-.dal-album[data-collection=place] .dal-stage { aspect-ratio: 4 / 3; }
-.dal-stage button { position: absolute; padding: 0; cursor: pointer; border: 0; }
-.dal-stage .dal-expand { background: transparent; inset: 0; width: 100%; height: 100%; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
-.dal-stage .dal-expand img {
+.dal-expand {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  cursor: zoom-in;
+  background: #f1ebe0;
+}
+.dal-album[data-collection=place] .dal-expand { aspect-ratio: 4 / 3; }
+.dal-expand img {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover !important;
-  display: block;
-  -webkit-user-drag: none;
 }
-.dal-expand span, .dal-prev, .dal-next, .dal-auto {
+.dal-expand svg {
   position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgb(14 46 40 / 78%);
-  color: white;
-}
-.dal-expand span { bottom: 10px; right: 10px; }
-.dal-prev, .dal-next { top: calc(50% - 22px); background: transparent; }
-.dal-prev { left: 2px; }
-.dal-next { right: 2px; }
-.dal-prev svg, .dal-next svg {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  padding: 6px;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
   color: #fff;
-  background: rgb(14 46 40 / 75%);
+  background: rgb(9 38 31 / 65%);
+  border-radius: 50%;
 }
-.dal-prev svg { transform: rotate(90deg); }
-.dal-next svg { transform: rotate(-90deg); }
-.dal-stage .dal-auto {
-  left: 10px;
-  bottom: 10px;
-  width: auto;
-  gap: 10px;
-  padding: 0 14px;
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  border-radius: 100px;
-}
-.dal-auto i { width: 11px; height: 13px; border-inline: 3px solid; }
-.dal-auto.is-paused i { width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid; border-right: 0; }
 .dal-album figcaption { margin: 10px 0 0; }
 .dal-album h3 { margin: 0 0 4px; color: var(--island-ink); font-size: clamp(16px, 4.3vw, 21px); letter-spacing: -.03em; font-weight: 850; line-height: 1.38; }
 .dal-album figcaption p { margin: 0; color: var(--island-text); font-size: clamp(13px, 3.6vw, 16px); line-height: 1.55; }
-.dal-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-.dal-strip button {
-  display: block;
-  aspect-ratio: 1.16;
-  min-width: 0;
-  border: 2px solid transparent;
-  border-radius: 11px;
-  padding: 2px;
-  background: transparent;
-  cursor: pointer;
-}
-.dal-strip button[aria-pressed=true] { border-color: var(--island-green); }
-.dal-strip img { width: 100%; height: 100%; display: block; border-radius: 7px; object-fit: cover !important; }
 .dal-album-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .dal-album-actions .dal-back { flex: none; }
 .dal-back { min-height: 46px; padding-inline: 3px; color: var(--island-berry); }
@@ -239,9 +269,45 @@ html[lang=ko] #couponPopupBg .gift-partner-dalkom { word-break: keep-all; }
 #page-latte .dal-film-link:focus-visible { outline: 3px solid #005cbe; outline-offset: 2px; }
 #page-dalkom .dal-album .dal-expand:focus-visible { outline-offset: -5px; }
 
-/* Winter latte and the vertical films from the shop. */
-#page-latte [data-film=latte] { aspect-ratio: 9 / 8; }
-#page-latte .dal-dip { display: block; width: 100%; height: auto; border-radius: 12px; }
+/* The two latte films share a stable frame, including the portrait close-up. */
+#page-latte [data-film=latte] {
+  aspect-ratio: 9 / 8;
+  border-radius: 17px 17px 0 0;
+  overflow: clip;
+  background: #654d3b;
+}
+#page-latte .dal-reel:has([data-portrait])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / cover url(dip.webp);
+  filter: blur(20px) brightness(.76);
+}
+#page-latte .dal-reel:has([data-portrait]) .island-poster {
+  left: 25%;
+  width: 50% !important;
+}
+#page-latte .dal-tracks {
+  --track-color: #73411d;
+  --track-bg: #f6e9d8;
+  --track-edge: #decaaf;
+  gap: 0;
+  background: #fffcf8;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#page-latte .dal-tracks button {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  min-height: 50px;
+  color: #69472e;
+  border-radius: 0;
+  gap: 9px;
+}
+#page-latte .dal-tracks :is(strong,time) { align-self: center; }
+#page-latte .dal-tracks strong { font-size: clamp(13px, 3.6vw, 16px); }
+#page-latte .dal-tracks button::before, #page-latte .dal-tracks button::after { inset-inline: 0; top: 0; }
+#training-player.is-latte { width: min(95vw, calc((94dvh - 68px) * 9 / 8), 864px); }
+#training-player.is-latte video:not(:fullscreen) { aspect-ratio: 9 / 8; }
 #page-latte .latte-photo {
   display: inline-flex;
   align-items: center;
@@ -276,79 +342,49 @@ html[lang=ko] #couponPopupBg .gift-partner-dalkom { word-break: keep-all; }
   #training-player.is-portrait video:not(:fullscreen) { height: calc(94dvh - 70px); }
 }
 @media (max-width:509px) {
-  #page-dalkom .shop-heading, #page-latte .latte-visit { gap: 9px; }
-  #page-dalkom .shop-heading p, #page-latte .latte-visit p { font-size: 13px; }
-  #page-latte .latte-visit strong { font-size: 17px; }
-  #page-latte .latte-visit a { font-size: 14px; }
+  #page-dalkom .shop-heading p { font-size: 13px; }
+  .dal-browse { padding: 7px 8px; }
   .dal-album h2 { font-size: 20px; }
-  .dal-pair .dal-reel { border-radius: 13px; }
-  /* Leave the product photo unobscured, with a full-width row of touch targets. */
-  .dal-album[data-collection] .dal-stage {
-    background: transparent;
-    aspect-ratio: auto;
-    border-radius: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: center;
-  }
-  .dal-stage button { position: relative; inset: auto; width: 100%; height: 42px; }
-  .dal-stage .dal-expand {
-    grid-column: 1 / -1;
-    height: auto;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 13px;
-  }
-  .dal-album[data-collection=place] .dal-expand { aspect-ratio: 4 / 3; }
-  .dal-stage .dal-expand img { position: absolute; inset: 0; }
-  .dal-expand span { right: 6px; bottom: 6px; width: 30px; height: 30px; }
-  .dal-expand svg { width: 16px; height: 16px; }
-  .dal-stage .dal-auto, .dal-stage .dal-next, .dal-stage .dal-prev {
-    grid-row: 2;
-    inset: auto;
-    padding: 0;
-    color: var(--island-green);
-    background: transparent;
-    border-radius: 9px;
-  }
-  .dal-stage .dal-auto { grid-column: 2; width: 100%; }
-  .dal-stage .dal-next { grid-column: 3; }
-  .dal-prev svg, .dal-next svg { background: transparent; color: inherit; }
-  .dal-stage .dal-auto span { display: none; }
-  .dal-album figcaption { margin: 0; }
-  .dal-album .dal-pair { align-items: start; }
-  .dal-pair .dal-pair-photo { aspect-ratio: 1.48; }
+  .dal-program .dal-reel, .dal-expand { border-radius: 12px; }
 }
 @media (max-width:359px) {
+  #page-dalkom .shop-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 6px;
+  }
+  .shop-heading > div { display: contents; }
+  #page-dalkom .shop-heading p { grid-column: 1 / -1; margin-top: 1px; }
+  .shop-heading .dal-browse { grid-area: 1 / 2; max-width: 100px; }
+  html[lang=ko] #page-dalkom .dalkom-location-actions .map-link-btn {
+    font-size: 12px !important;
+    padding-inline: 3px;
+    gap: 2px;
+    letter-spacing: -.03em;
+  }
+  html[lang=ko] .dal-tracks strong { font-size: 13px; letter-spacing: -.04em; }
   .dal-browse { font-size: 13px; }
   .dal-album h2 { font-size: 18px; }
-  #page-dalkom .shop-heading h2 { font-size: 19px; }
-  .dal-pair { gap: 10px; }
   .dal-album h3 { font-size: 15px; }
-  .dal-groups { grid-template-columns: 1fr 1.07fr 1.14fr; }
   .dal-groups button { font-size: 14px; }
-  #page-latte .latte-original { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 12px; }
-}
-@media (hover:hover) and (min-width:510px) {
-  .dal-stage :is(.dal-prev, .dal-next):hover svg, .dal-auto:hover { background: #163d35; }
-}
-@media (hover:hover) and (max-width:509px) {
-  .dal-stage .dal-auto:hover, .dal-stage :is(.dal-prev, .dal-next):hover { background: #e6efeb; }
+  .dal-tracks button { padding: 6px; gap: 2px 6px; }
+  .dal-tracks img { width: 34px; }
+  #page-latte .dal-tracks button { gap: 5px; }
 }
 @media (hover:hover) {
   .dal-browse:hover, .dal-groups button:hover { background: #e6efeb; }
+  .dal-tracks button[aria-pressed=false]:hover { background: rgb(36 83 72 / 5%); }
   .dal-back:hover { color: #8a1740; }
+  .dal-expand:hover svg { background: var(--island-green); }
 }
-/* Short landscape viewports need room for both the captions and the lower controls. */
 @media (orientation:landscape) and (max-height:620px) {
-  .dal-pair {
-    --portrait-width: clamp(124px, calc((100svh - var(--top-nav-space) - 28px) * .5625), 48%);
+  [data-playlist=shop] {
+    --portrait-width: clamp(130px, calc((100svh - var(--top-nav-space) - 28px) * .5625), 48%);
     grid-template-columns: var(--portrait-width) minmax(0, 1fr);
     align-items: start;
   }
-  .dal-pair .dal-reel { position: sticky; top: calc(var(--top-nav-space) + 12px); }
-  .dal-pair .dal-pair-photo { aspect-ratio: 16 / 9; }
-  .dal-album .dal-stage { max-width: 244px; margin-inline: auto; }
-  .dal-album h3 { font-size: 18px; }
-  .dal-album figcaption p { font-size: 14px; }
+  [data-playlist=shop] .dal-reel { position: sticky; top: calc(var(--top-nav-space) + 12px); }
+  [data-playlist=shop] .dal-tracks { gap: 3px; }
+  [data-playlist=shop] .dal-tracks img { width: 44px; }
+  [data-playlist=shop] .dal-tracks button { padding: 5px 9px; }
 }

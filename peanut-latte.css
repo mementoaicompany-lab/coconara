@@ -46,7 +46,6 @@ html[lang="ko"] .tab-bar .latte-nav-label{max-width:72px}
 .latte-temperature span + span { color: #17546a; background: #ddeeef; }
 .latte-story p { color: #654e40; font-size: 15px; font-weight: 500; line-height: 1.7; margin: 6px 0 0; }
 .latte-heading p { margin-top: 0; }
-.latte-story .island-film { border-radius: 18px 18px 0 0; }
 .latte-offer {
   background: var(--island-green);
   color: white;
@@ -72,18 +71,8 @@ html[lang="ko"] .tab-bar .latte-nav-label{max-width:72px}
   margin: 25px 0;
 }
 .latte-story h3 { font-size: 20px; color: var(--island-roast); margin: 0; line-height: 1.4; letter-spacing: -.025em; font-weight: 850; }
-.latte-original {
-  display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0,1.25fr);
-  align-items: center;
-  gap: clamp(15px,4vw,22px);
-  padding: 21px 0;
-  border-block: 1px solid #e3d8c8;
-}
-.latte-photo { position: relative; border: 0; border-radius: 14px; cursor: zoom-in; overflow: hidden; padding:0; margin:0; background: #ece2d5; }
-.latte-photo img { width: 100%; height: auto; display: block; }
-.latte-photo span { display: block; background: #f1e6d8; padding: 6px; font-family: inherit; font-weight: 700; font-size: 12px; line-height: 1.45; color: #69472e; text-decoration: underline; text-underline-offset: 3px; }
-.latte-visit { gap: 14px; padding: 21px 0 0; }
+.latte-photo { padding: 0; border: 0; cursor: zoom-in; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.latte-visit { border-top: 1px solid #e3d8c8; gap: 14px; padding: 21px 0 0; }
 .latte-visit strong { font-weight: 850; font-size: 18px; line-height: 1.45; }
 .latte-visit p { font-size: 14px; margin-top: 3px; }
 .latte-visit a {
@@ -100,16 +89,12 @@ html[lang="ko"] .tab-bar .latte-nav-label{max-width:72px}
 @media(min-width:510px){
   #page-latte .latte-content { padding: 26px 24px 38px; }
   .latte-notes { grid-template-columns:1fr 1fr; gap: 24px; margin: 30px 0; }
-  .latte-original { grid-template-columns: minmax(0,.62fr) minmax(0,1.38fr); gap: 23px; }
 }
 @media(max-width:509px){
   .latte-visit a { width: 100%; }
 }
 @media(max-width:355px){
   .latte-temperature span { padding:4px; font-size:11px; }
-  .latte-original { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
-  .latte-original h3 { font-size:17px; }
-  .latte-original p { font-size:14px; }
 }
 @media(prefers-reduced-motion:reduce){
   .latte-tab .ice-nav-icon,.latte-tab .ice-nav-sparkle,.latte-tab .ice-nav-discount,.latte-tab .latte-nav-label,.latte-tab .latte-nav-season { animation:none!important; }

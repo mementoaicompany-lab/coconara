@@ -47,7 +47,7 @@
   const words = () => copy[window.cocoLanguage?.()] || copy.ko;
   const name = link => words().models[vehicles.indexOf(link.dataset.guide)];
   const title = link => {
-    if (link.hasAttribute('data-portrait')) return link.dataset.filmTitle || link.innerText;
+    if (link.hasAttribute('data-dal-film')) return link.dataset.filmTitle || link.innerText;
     if (link.dataset.guide === 'promo') return words().promoTitle;
     return words().title.replace('{name}', name(link));
   };
@@ -61,7 +61,7 @@
     });
     links.forEach(link => {
       // The film has its own localized caption and duration in the link.
-      if (link.dataset.guide === 'promo' || link.hasAttribute('data-portrait')) return;
+      if (link.dataset.guide === 'promo' || link.hasAttribute('data-dal-film')) return;
       const label = link.querySelector('strong');
       if (label) label.textContent = name(link);
       const time = link.querySelector('.training-label span')?.textContent;
@@ -91,6 +91,7 @@
       dialog.querySelector('h2').textContent = title(link);
       video.setAttribute('aria-label', title(link));
       dialog.classList.toggle('is-portrait', link.hasAttribute('data-portrait'));
+      dialog.classList.toggle('is-latte', link.dataset.guide === 'cream-latte');
       dialog.returnValue = '';
       dialog.showModal();
       window.pushPopupState?.();
@@ -129,7 +130,7 @@
     } else if (video.ended) positions.delete(active.dataset.guide);
     else if (video.currentTime > 0) positions.set(active.dataset.guide, video.currentTime);
     video.pause();
-    dialog.classList.remove('is-portrait');
+    dialog.classList.remove('is-portrait', 'is-latte');
     video.removeAttribute('src');
     video.load();
     active.focus({preventScroll: true});

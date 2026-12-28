@@ -74,32 +74,42 @@
     let source = link?.getAttribute('href') || stage.dataset.filmSrc || 'scenes/' + film + '.mp4';
     const reel = { stage, page, sync, suspend, canPlay: () => !stopped && !failed };
     let attempt = 0;
-    const pauses = new Map();
     function suspend() {
       attempt++;
       video.pause();
       if (!video.muted) video.muted = true;
       labels();
     }
-    function changeSource() {
+    // A deliberate chapter selection restarts playback. Autoplay advances only
+    // when this reel wins the visibility check, even if a dialog opened at EOF.
+    function changeSource(manual) {
       const next = link.getAttribute('href');
-      if (source !== next) {
-        pauses.set(source, stopped);
+      if (source !== next || failed) {
         suspend();
         stage.classList.remove('is-playing');
         source = next;
         failed = false;
-        stopped = pauses.get(source) ?? reduced.matches;
         if (video.hasAttribute('src')) {
           video.removeAttribute('src');
           video.load();
         }
+      } else if (manual && video.readyState) {
+        video.currentTime = 0;
+      }
+      if (manual) {
+        stopped = false;
+        chooseReel(reel);
+      } else {
         requestUpdate();
       }
       labels();
     }
 
-    video.loop = true;
+    video.loop = !options.onEnded;
+    if (options.onEnded) video.addEventListener('ended', requestUpdate);
+    if (options.onProgress) video.addEventListener('timeupdate', () => {
+      if (video.duration) options.onProgress(video.currentTime / video.duration);
+    });
     video.defaultMuted = video.muted = true;
     video.playsInline = true;
     video.preload = 'none';
@@ -137,7 +147,7 @@
         sound.title = options.volume()[video.muted ? 0 : 1];
         sound.setAttribute('aria-label', sound.title + ' · ' + label);
         sound.setAttribute('aria-pressed', String(!video.muted));
-        sound.hidden = failed;
+        sound.hidden = failed || link.hasAttribute('data-silent');
       }
     }
     function sync() {
@@ -148,6 +158,10 @@
       }
       if (!visible || modal.open || document.hidden || stage.hidden || document.querySelector('.dalkom-fullscreen')) {
         suspend();
+        return;
+      }
+      if (video.ended && options.onEnded) {
+        options.onEnded();
         return;
       }
       if (!video.paused) return;
@@ -229,7 +243,7 @@
       }
     });
     reduced.addEventListener('change', () => {
-      if (reduced.matches) { pauses.clear(); stopped = true; suspend(); }
+      if (reduced.matches) { stopped = true; suspend(); }
     });
     document.addEventListener('coco:language', labels);
     if (page) {
