@@ -11,8 +11,7 @@
       volume: ['소리 켜기', '소리 끄기'], expand: '영상 크게 보기', browse: '메뉴 보기', album: '달콤아재 둘러보기', benefit: '20% 쿠폰',
       menu: '메뉴', gift: '마그넷', place: '매장과 바다',
       zoom: '사진 크게 보기',
-      videos: '달콤아재 영상',
-      tracks: { 'hello-udo': '달콤아재 소개', 'two-flavours': '아이스크림', 'little-udo': '우도 마그넷', 'by-the-sea': '해변 앞 매장', 'cream-latte': '라떼 만들기', winter: '땅콩빵 한입' },
+      nextFilm: '다음 영상',
       films: { 'cream-latte': '라떼 만들기', 'hello-udo': '우도 달콤아재', winter: '겨울 한정 땅콩크림 라떼', 'two-flavours': '우도땅콩과 한라봉', 'little-udo': '나무로 만든 작은 우도', 'by-the-sea': '하고수동 해변 앞 매장' },
       peanut: ['우도땅콩 아이스크림', '매일 볶아 간 우도땅콩에 통땅콩과 바삭한 뻥과자를 더했어요.'],
       hallabong: ['한라봉 아이스크림', '갓 짠 한라봉 과즙에 수제 젤리와 감귤칩을 올려요.'],
@@ -31,8 +30,7 @@
       volume: ['Unmute', 'Mute'], expand: 'Enlarge video', browse: 'View menu', album: 'Explore Dalkom Ajae', benefit: '20% coupon',
       menu: 'Menu', gift: 'Magnets', place: 'Shop & sea',
       zoom: 'View full photo',
-      videos: 'Dalkom Ajae videos',
-      tracks: { 'hello-udo': 'Meet the shop', 'two-flavours': 'Ice cream', 'little-udo': 'Udo magnets', 'by-the-sea': 'Beachfront', 'cream-latte': 'Making the latte', winter: 'Peanut bread' },
+      nextFilm: 'Next video',
       films: { 'cream-latte': 'Making the latte', 'hello-udo': 'Dalkom Ajae, Udo', winter: 'Winter peanut cream latte', 'two-flavours': 'Udo peanuts & Hallabong', 'little-udo': 'Udo in miniature', 'by-the-sea': 'At Hagosudong Beach' },
       peanut: ['Udo peanut ice cream', 'House-roasted ground Udo peanuts in the ice cream, with whole peanuts and a crispy rice puff on top.'],
       hallabong: ['Hallabong ice cream', 'Freshly squeezed Hallabong citrus with soft homemade jelly and a crisp mandarin slice.'],
@@ -51,8 +49,7 @@
       volume: ['Buka bunyi', 'Senyapkan'], expand: 'Besarkan video', browse: 'Lihat menu', album: 'Terokai Dalkom Ajae', benefit: 'Kupon 20%',
       menu: 'Menu', gift: 'Magnet', place: 'Kedai & laut',
       zoom: 'Lihat foto penuh',
-      videos: 'Video Dalkom Ajae',
-      tracks: { 'hello-udo': 'Kenali kami', 'two-flavours': 'Aiskrim', 'little-udo': 'Magnet Udo', 'by-the-sea': 'Tepi pantai', 'cream-latte': 'Membuat latte', winter: 'Roti kacang' },
+      nextFilm: 'Video seterusnya',
       films: { 'cream-latte': 'Membuat latte', 'hello-udo': 'Dalkom Ajae di Udo', winter: 'Latte krim kacang musim sejuk', 'two-flavours': 'Kacang Udo dan Hallabong', 'little-udo': 'Miniatur Udo', 'by-the-sea': 'Di Pantai Hagosudong' },
       peanut: ['Aiskrim kacang tanah Udo', 'Kacang tanah Udo dipanggang dan dikisar sendiri. Aiskrim dihias dengan kacang dan keropok rangup.'],
       hallabong: ['Aiskrim Hallabong', 'Jus Hallabong diperah segar dan dipadankan dengan jeli buatan sendiri serta hirisan limau rangup.'],
@@ -71,8 +68,7 @@
       volume: ['開啟聲音', '靜音'], expand: '放大影片', browse: '看餐牌', album: '逛逛 Dalkom Ajae', benefit: '八折優惠券',
       menu: '餐牌', gift: '磁石貼', place: '店舖與海景',
       zoom: '放大相片',
-      videos: 'Dalkom Ajae 影片',
-      tracks: { 'hello-udo': '店舖介紹', 'two-flavours': '雪糕', 'little-udo': '牛島磁石貼', 'by-the-sea': '海邊小店', 'cream-latte': '製作鮮奶咖啡', winter: '花生麵包' },
+      nextFilm: '下一段影片',
       films: { 'cream-latte': '製作鮮奶咖啡', 'hello-udo': '牛島 Dalkom Ajae', winter: '冬季限定花生忌廉鮮奶咖啡', 'two-flavours': '牛島花生與漢拏峰柑橘', 'little-udo': '木製迷你牛島', 'by-the-sea': '下高水洞海灘前的店舖' },
       peanut: ['牛島花生雪糕', '把自家烘焙的牛島花生磨碎，拌入雪糕，再加上原粒花生和香脆米餅。'],
       hallabong: ['漢拏峰柑橘雪糕', '即榨漢拏峰柑橘汁，配上軟滑的自製啫喱和香脆橘片。'],
@@ -91,8 +87,7 @@
       volume: ['開啟聲音', '靜音'], expand: '放大影片', browse: '看菜單', album: '逛逛 Dalkom Ajae', benefit: '八折優惠券',
       menu: '菜單', gift: '磁鐵', place: '店家與海景',
       zoom: '放大照片',
-      videos: 'Dalkom Ajae 影片',
-      tracks: { 'hello-udo': '店家介紹', 'two-flavours': '冰淇淋', 'little-udo': '牛島磁鐵', 'by-the-sea': '海邊小店', 'cream-latte': '製作拿鐵', winter: '花生麵包' },
+      nextFilm: '下一部影片',
       films: { 'cream-latte': '製作拿鐵', 'hello-udo': '牛島 Dalkom Ajae', winter: '冬季限定花生奶霜拿鐵', 'two-flavours': '牛島花生與漢拏峰柑橘', 'little-udo': '木製迷你牛島', 'by-the-sea': '下高水洞海灘前的店家' },
       peanut: ['牛島花生冰淇淋', '將自家烘焙的牛島花生磨碎拌入冰淇淋，搭配整顆花生和香脆米餅。'],
       hallabong: ['漢拏峰柑橘冰淇淋', '現榨漢拏峰柑橘汁，搭配手作果凍和香脆橘子片。'],
@@ -111,8 +106,7 @@
       volume: ['音声をオン', 'ミュート'], expand: '動画を拡大', browse: 'メニューへ', album: 'Dalkom Ajaeを巡る', benefit: '20%割引券',
       menu: 'メニュー', gift: 'マグネット', place: 'お店と海',
       zoom: '写真を拡大',
-      videos: 'Dalkom Ajae 動画',
-      tracks: { 'hello-udo': 'お店の紹介', 'two-flavours': 'アイス', 'little-udo': '牛島マグネット', 'by-the-sea': '海辺のお店', 'cream-latte': 'ラテ作り', winter: 'ピーナッツパン' },
+      nextFilm: '次の動画',
       films: { 'cream-latte': 'ラテ作り', 'hello-udo': '牛島のDalkom Ajae', winter: '冬限定のピーナッツクリームラテ', 'two-flavours': '牛島ピーナッツとハルラボン', 'little-udo': '木で作った小さな牛島', 'by-the-sea': 'ハゴスドンビーチ前のお店' },
       peanut: ['牛島ピーナッツアイス', '自家焙煎した牛島ピーナッツを挽いて混ぜ込み、粒のままのピーナッツとサクサクのポン菓子をトッピング。'],
       hallabong: ['ハルラボンアイス', '搾りたてのハルラボン果汁に、手作りゼリーとパリッとしたみかんチップを添えました。'],
@@ -131,13 +125,13 @@
 
   const playlists = {
     shop: [
-      { id: 'hello-udo', seconds: 30, poster: 'peanut', thumb: 'sign' },
-      { id: 'two-flavours', seconds: 15, poster: 'topping', thumb: 'hagosudong' },
-      { id: 'little-udo', seconds: 15, poster: 'souvenirs', thumb: 'pink-fami' },
-      { id: 'by-the-sea', seconds: 15, poster: 'beachfront', thumb: 'terrace' }
+      { id: 'hello-udo', seconds: 30, poster: 'peanut' },
+      { id: 'two-flavours', seconds: 15, poster: 'topping' },
+      { id: 'little-udo', seconds: 15, poster: 'souvenirs' },
+      { id: 'by-the-sea', seconds: 15, poster: 'beachfront' }
     ],
     latte: [
-      { id: 'cream-latte', seconds: 12, poster: 'cup', silent: true, wide: true },
+      { id: 'cream-latte', seconds: 12, poster: 'cup', silent: true, version: '?v=portrait-1' },
       { id: 'winter', seconds: 15, poster: 'dip' }
     ]
   };
@@ -146,50 +140,31 @@
 
   function mountPlaylist(root) {
     const tracks = playlists[root.dataset.playlist];
-    const list = root.querySelector('.dal-tracks');
     const stage = root.querySelector('.dal-reel');
     const link = stage.querySelector('[data-dal-film]');
     const cover = stage.querySelector('.island-poster');
     const time = link.querySelector('time');
     let index = 0;
-    const buttons = tracks.map(({ thumb, seconds }, n) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      if (thumb) {
-        const img = document.createElement('img');
-        img.alt = '';
-        img.loading = 'lazy';
-        img.src = photo(thumb);
-        button.append(img);
-      }
-      const name = document.createElement('strong');
-      const duration = document.createElement('time');
-      duration.dateTime = 'PT' + seconds + 'S';
-      duration.textContent = '0:' + seconds;
-      button.append(name, duration);
-      button.addEventListener('click', () => select(n, true));
-      list.append(button);
-      return button;
-    });
-
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'dal-next-film';
+    next.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M5 5.7a1 1 0 0 1 1.55-.84l9.5 6.3a1 1 0 0 1 0 1.68l-9.5 6.3A1 1 0 0 1 5 18.3Z"/><rect x="17" y="5" width="2.6" height="14" rx="1"/></svg>';
+    stage.append(next);
+    const nextIndex = () => (index + 1) % tracks.length;
     function label() {
       const text = local();
-      if (!list.hasAttribute('aria-labelledby')) list.setAttribute('aria-label', text.videos);
-      buttons.forEach((button, n) => {
-        button.querySelector('strong').textContent = text.tracks[tracks[n].id];
-        button.setAttribute('aria-pressed', String(index === n));
-      });
+      next.title = text.nextFilm + ' · ' + text.films[tracks[nextIndex()].id];
+      next.setAttribute('aria-label', next.title);
       link.dataset.filmTitle = text.films[tracks[index].id];
       link.setAttribute('aria-label', text.expand + ' · ' + link.dataset.filmTitle + ' · ' + time.textContent);
     }
-    function select(n, manual) {
-      index = n;
-      const track = tracks[n];
-      root.style.setProperty('--progress', 0);
-      cover.src = photo(track.poster);
-      link.href = 'dalkom/' + track.id + '.mp4';
+    function advance(manual) {
+      index = nextIndex();
+      const track = tracks[index];
+      const version = track.version || '';
+      cover.src = photo(track.poster) + version;
+      link.href = 'dalkom/' + track.id + '.mp4' + version;
       link.dataset.guide = track.id;
-      link.toggleAttribute('data-portrait', !track.wide);
       link.toggleAttribute('data-silent', Boolean(track.silent));
       time.dateTime = 'PT' + track.seconds + 'S';
       time.textContent = '0:' + track.seconds;
@@ -200,9 +175,9 @@
     const player = window.CocoFilms.mount(stage, {
       title: () => local().films[tracks[index].id],
       volume: () => local().volume,
-      onEnded: () => select((index + 1) % tracks.length, false),
-      onProgress: ratio => root.style.setProperty('--progress', ratio)
+      onEnded: () => advance(false)
     });
+    next.addEventListener('click', () => advance(true));
     document.addEventListener('coco:language', label);
   }
 

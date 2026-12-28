@@ -91,7 +91,6 @@
       dialog.querySelector('h2').textContent = title(link);
       video.setAttribute('aria-label', title(link));
       dialog.classList.toggle('is-portrait', link.hasAttribute('data-portrait'));
-      dialog.classList.toggle('is-latte', link.dataset.guide === 'cream-latte');
       dialog.returnValue = '';
       dialog.showModal();
       window.pushPopupState?.();
@@ -130,7 +129,7 @@
     } else if (video.ended) positions.delete(active.dataset.guide);
     else if (video.currentTime > 0) positions.set(active.dataset.guide, video.currentTime);
     video.pause();
-    dialog.classList.remove('is-portrait', 'is-latte');
+    dialog.classList.remove('is-portrait');
     video.removeAttribute('src');
     video.load();
     active.focus({preventScroll: true});

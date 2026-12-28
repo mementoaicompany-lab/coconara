@@ -107,9 +107,6 @@
 
     video.loop = !options.onEnded;
     if (options.onEnded) video.addEventListener('ended', requestUpdate);
-    if (options.onProgress) video.addEventListener('timeupdate', () => {
-      if (video.duration) options.onProgress(video.currentTime / video.duration);
-    });
     video.defaultMuted = video.muted = true;
     video.playsInline = true;
     video.preload = 'none';

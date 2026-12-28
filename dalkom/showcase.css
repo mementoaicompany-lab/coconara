@@ -1,5 +1,5 @@
 /* One player per destination. Preserve the full height of the film captions. */
-#page-dalkom .scroll-content { padding-top: 19px; }
+#page-dalkom .scroll-content { padding-top: 15px; }
 #page-dalkom .shop-heading { gap: 10px; margin-bottom: 16px; }
 #page-dalkom .shop-heading h2 { font-size: clamp(22px, 6vw, 28px); }
 #page-dalkom .shop-heading p { margin: 4px 0 0; }
@@ -8,96 +8,20 @@ html[lang=ko] :is(.shop-heading, .dal-grid, .latte-story) p {
   text-wrap: pretty;
 }
 html[lang=ko] .dal-grid h3 { text-wrap: balance; }
-[data-playlist=shop] {
-  display: grid;
-  grid-template-columns: 48% minmax(0, 1fr);
-  gap: clamp(12px, 3.4vw, 22px);
-  align-items: center;
-  margin-bottom: 16px;
-}
-.dal-tracks {
-  --track-color: var(--island-green);
-  --track-edge: #d3e1db;
-  --track-bg: #e4f0ea;
-  display: grid;
-  align-content: center;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(3px, 1.5vw, 10px);
-}
-.dal-tracks button {
-  position: relative;
-  display: grid;
-  align-items: center;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 3px clamp(8px, 2vw, 14px);
-  padding: clamp(7px, 1.9vw, 12px);
-  border: none;
-  border-radius: 12px;
-  min-height: 46px;
-  font: inherit;
-  line-height: 1.35;
-  color: var(--island-text);
-  background: transparent;
-  text-align: start;
-  cursor: pointer;
-}
-.dal-tracks button[aria-pressed=true] {
-  color: var(--track-color);
-  background: var(--track-bg);
-}
-.dal-tracks button::before, .dal-tracks button::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  inset-inline: 9px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--track-edge);
-}
-.dal-tracks button::after {
-  background: var(--track-color);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
-}
-.dal-tracks button:not([aria-pressed=true])::before,
-.dal-tracks button:not([aria-pressed=true])::after { display: none; }
-.dal-tracks img {
-  grid-row: span 2;
-  width: clamp(40px, 12vw, 74px);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  object-fit: cover !important;
-}
-.dal-tracks strong {
-  font-size: clamp(14px, 3.8vw, 18px);
-  font-weight: 750;
-  letter-spacing: -.03em;
-  align-self: end;
-  overflow-wrap: anywhere;
-}
-.dal-tracks button[aria-pressed=true] strong { font-weight: 900; }
-.dal-tracks time {
-  font-size: clamp(12px, 3vw, 14px);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  align-self: start;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.dal-tracks time::before {
-  content: '';
-  border: 4px solid transparent;
-  border-left: 7px solid currentColor;
-  border-right: 0;
+/* Limit by the space below the sticky bar, so the controls and the
+   original subtitles fit together even when the browser chrome is open. */
+.dal-program {
+  width: 100%;
+  max-width: max(180px, calc((100vh - var(--top-nav-space, 80px) - 32px) * .5625));
+  max-width: max(180px, calc((100svh - var(--top-nav-space, 80px) - 32px) * .5625));
+  margin: 0 auto 18px;
 }
 .dal-program .dal-reel {
   aspect-ratio: 9 / 16;
   width: 100%;
   border-radius: 16px;
   color: white;
-  background: #efeae0;
+  background: #30261e;
 }
 .dal-reel > video { object-fit: contain !important; }
 .dal-reel > .island-poster { object-fit: cover !important; }
@@ -118,12 +42,12 @@ html[lang=ko] .dal-grid h3 { text-wrap: balance; }
   text-decoration: none;
 }
 .dal-film-link time { position: absolute; clip-path: inset(50%); }
-.dal-film-link span, .dal-reel .island-toggle, .dal-reel .dal-volume {
+.dal-film-link span, .dal-reel :is(.island-toggle, .dal-volume, .dal-next-film) {
   position: absolute;
   display: grid;
   place-items: center;
-  width: 33.333%;
-  height: 46px;
+  width: 25%;
+  height: 48px;
   inset: auto 0 0 auto;
   margin: 0;
   padding: 0;
@@ -134,7 +58,10 @@ html[lang=ko] .dal-grid h3 { text-wrap: balance; }
   cursor: pointer;
 }
 .dal-reel .island-toggle { left: 0; right: auto; }
-.dal-reel .dal-volume { left: 33.333%; right: auto; z-index: 2; }
+.dal-reel .dal-next-film { left: 25%; right: auto; z-index: 2; }
+.dal-reel .dal-volume { left: 50%; right: auto; z-index: 2; }
+.dal-reel:has([data-silent]) :is(.dal-film-link span, .island-toggle, .dal-next-film) { width: 33.333%; }
+.dal-reel:has([data-silent]) .dal-next-film { left: 33.333%; }
 .dal-volume[aria-pressed=true] .muted, .dal-volume[aria-pressed=false] .audible { display: none; }
 #page-dalkom .dal-reel :is(a,button):focus-visible,
 #page-latte .dal-reel :is(a,button):focus-visible { outline: 2px solid white; outline-offset: -4px; }
@@ -269,45 +196,6 @@ html[lang=ko] #couponPopupBg .gift-partner-dalkom { word-break: keep-all; }
 #page-latte .dal-film-link:focus-visible { outline: 3px solid #005cbe; outline-offset: 2px; }
 #page-dalkom .dal-album .dal-expand:focus-visible { outline-offset: -5px; }
 
-/* The two latte films share a stable frame, including the portrait close-up. */
-#page-latte [data-film=latte] {
-  aspect-ratio: 9 / 8;
-  border-radius: 17px 17px 0 0;
-  overflow: clip;
-  background: #654d3b;
-}
-#page-latte .dal-reel:has([data-portrait])::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: center / cover url(dip.webp);
-  filter: blur(20px) brightness(.76);
-}
-#page-latte .dal-reel:has([data-portrait]) .island-poster {
-  left: 25%;
-  width: 50% !important;
-}
-#page-latte .dal-tracks {
-  --track-color: #73411d;
-  --track-bg: #f6e9d8;
-  --track-edge: #decaaf;
-  gap: 0;
-  background: #fffcf8;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-#page-latte .dal-tracks button {
-  grid-template-columns: auto auto;
-  justify-content: center;
-  min-height: 50px;
-  color: #69472e;
-  border-radius: 0;
-  gap: 9px;
-}
-#page-latte .dal-tracks :is(strong,time) { align-self: center; }
-#page-latte .dal-tracks strong { font-size: clamp(13px, 3.6vw, 16px); }
-#page-latte .dal-tracks button::before, #page-latte .dal-tracks button::after { inset-inline: 0; top: 0; }
-#training-player.is-latte { width: min(95vw, calc((94dvh - 68px) * 9 / 8), 864px); }
-#training-player.is-latte video:not(:fullscreen) { aspect-ratio: 9 / 8; }
 #page-latte .latte-photo {
   display: inline-flex;
   align-items: center;
@@ -362,29 +250,13 @@ html[lang=ko] #couponPopupBg .gift-partner-dalkom { word-break: keep-all; }
     gap: 2px;
     letter-spacing: -.03em;
   }
-  html[lang=ko] .dal-tracks strong { font-size: 13px; letter-spacing: -.04em; }
   .dal-browse { font-size: 13px; }
   .dal-album h2 { font-size: 18px; }
   .dal-album h3 { font-size: 15px; }
   .dal-groups button { font-size: 14px; }
-  .dal-tracks button { padding: 6px; gap: 2px 6px; }
-  .dal-tracks img { width: 34px; }
-  #page-latte .dal-tracks button { gap: 5px; }
 }
 @media (hover:hover) {
   .dal-browse:hover, .dal-groups button:hover { background: #e6efeb; }
-  .dal-tracks button[aria-pressed=false]:hover { background: rgb(36 83 72 / 5%); }
   .dal-back:hover { color: #8a1740; }
   .dal-expand:hover svg { background: var(--island-green); }
-}
-@media (orientation:landscape) and (max-height:620px) {
-  [data-playlist=shop] {
-    --portrait-width: clamp(130px, calc((100svh - var(--top-nav-space) - 28px) * .5625), 48%);
-    grid-template-columns: var(--portrait-width) minmax(0, 1fr);
-    align-items: start;
-  }
-  [data-playlist=shop] .dal-reel { position: sticky; top: calc(var(--top-nav-space) + 12px); }
-  [data-playlist=shop] .dal-tracks { gap: 3px; }
-  [data-playlist=shop] .dal-tracks img { width: 44px; }
-  [data-playlist=shop] .dal-tracks button { padding: 5px 9px; }
 }

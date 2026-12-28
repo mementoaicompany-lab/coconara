@@ -12,7 +12,17 @@
   }
   function revealSelected(){
    const current=document.querySelector('.tab-bar [aria-current="page"]');
-   if(current)current.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+   if(!current)return;
+   if(!current.matches('[data-page="dalkom"], [data-page="latte"]')){
+    current.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    return;
+   }
+   // Only reveal the button horizontally. Scrolling the document here would
+   // pull the language bar back on screen and hide the bottom of the film.
+   const nav=current.closest('.tab-bar');
+   const item=current.getBoundingClientRect(),bar=nav.getBoundingClientRect();
+   const dx=Math.min(0,item.left-bar.left)+Math.max(0,item.right-bar.right);
+   if(dx)nav.scrollBy({left:dx,behavior:'instant'});
   }
   function visibility(){tab.classList.toggle('latte-away',document.hidden);}
   const words=()=>window.COCO_LATTE_COPY[window.cocoLanguage?.()||'ko'];
@@ -35,7 +45,16 @@
   document.addEventListener('coco:page',()=>requestAnimationFrame(revealSelected));
   window.addEventListener('popstate',()=>requestAnimationFrame(revealSelected));
   document.addEventListener('visibilitychange',visibility);
-  if(panel.classList.contains('active'))revealSelected();
+  // A direct hash visit selects the page before mobile navigation is set up.
+  const initial=document.querySelector('#page-dalkom.active, #page-latte.active');
+  if(initial)requestAnimationFrame(()=>{
+   if(!initial.classList.contains('active'))return;
+   revealSelected();
+   if(window.scrollY===0){
+    const height=document.querySelector('.tab-bar').getBoundingClientRect().height;
+    window.scrollTo({top:initial.getBoundingClientRect().top-height,behavior:'instant'});
+   }
+  });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
