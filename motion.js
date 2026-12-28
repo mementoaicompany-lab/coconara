@@ -12,16 +12,18 @@ const strings={
 const words=()=>strings[window.cocoLanguage?.()||'ko'];const refreshers=[];
 function swipe(element,callback){let start;const begin=e=>{start=[e.touches[0].clientX,e.touches[0].clientY];};const end=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))callback(dx<0?1:-1);};element.addEventListener('touchstart',begin,{passive:true});element.addEventListener('touchend',end,{passive:true});}
 
-window.cocoShowPhotos=function(sources,start,title,couponSides=null){
+window.cocoShowPhotos=function(sources,start,title,couponSides=null,{names,onClose}={}){
  if($('.dalkom-fullscreen')||!sources.length)return;
  const overlay=document.createElement('div');overlay.className='dalkom-fullscreen';overlay.dataset.localized='true';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',title||words().photos);
  const count=couponSides?2:sources.length;
+ const changed=()=>document.dispatchEvent(new Event('coco:photos'));
  const frame=couponSides?'<div class="coupon-sheet-stage"><span class="coupon-side" data-face="front"><img></span></div>':'<img>';
  overlay.classList.toggle('coupon-fullscreen',!!couponSides);
  overlay.innerHTML='<button type="button" class="dalkom-full-close">×</button>'+frame+
   '<div class="dalkom-full-controls"><button type="button" class="full-prev">‹</button><span></span><button type="button" class="full-next">›</button></div>';
  const image=overlay.querySelector('img'),counter=overlay.querySelector('.dalkom-full-controls span');
  const sides=overlay.querySelectorAll('.dalkom-full-controls button');
+ if(names){overlay.classList.add('dal-photo-viewer');counter.setAttribute('aria-live','polite');}
  let current=start||0,closing=false;const focus=document.activeElement,overflow=document.body.style.overflow;document.body.style.overflow='hidden';
  if(couponSides)image.src=sources[0];
  function draw(){
@@ -31,11 +33,12 @@ window.cocoShowPhotos=function(sources,start,title,couponSides=null){
    sides.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
    return;
   }
-  image.src=sources[current];image.alt=(title||words().photos)+' '+(current+1);
+  image.src=sources[current];image.alt=names?.[current]||(title||words().photos)+' '+(current+1);
   counter.textContent=(current+1)+' / '+count;
+  if(names)counter.textContent=names[current]+' · '+counter.textContent;
  }
  function change(delta){current=(current+delta+count)%count;draw();}
- function finish(){overlay.remove();document.body.style.overflow=overflow;document.removeEventListener('keydown',keys);window.cocoCloseDalkom=null;focus?.focus();}
+ function finish(){overlay.remove();document.body.style.overflow=overflow;document.removeEventListener('keydown',keys);window.cocoCloseDalkom=null;onClose?.(current);changed();focus?.focus({preventScroll:true});}
  function close(){if(closing)return;closing=true;if(window.pushPopupState)history.back();else finish();}
  function keys(e){if(e.key==='Escape')close();else if(e.key==='ArrowLeft')change(-1);else if(e.key==='ArrowRight')change(1);else if(e.key==='Tab'){const buttons=[...overlay.querySelectorAll('button:not(:disabled)')],i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus();}}
  const x=overlay.querySelector('.dalkom-full-close');x.setAttribute('aria-label',words().close);x.onclick=close;
@@ -49,7 +52,7 @@ window.cocoShowPhotos=function(sources,start,title,couponSides=null){
    button.onclick=()=>change(i?1:-1);
   }
  });
- overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('coupon-sheet-stage'))close();});swipe(overlay,change);document.addEventListener('keydown',keys);document.body.append(overlay);window.cocoCloseDalkom=finish;window.pushPopupState?.();draw();x.focus();
+ overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('coupon-sheet-stage'))close();});swipe(overlay,change);document.addEventListener('keydown',keys);document.body.append(overlay);window.cocoCloseDalkom=finish;window.pushPopupState?.();draw();changed();x.focus();
 };
 
 function setupFoodGalleries(){

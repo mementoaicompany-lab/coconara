@@ -39,11 +39,11 @@
     }
     function sync() {
       labels();
-      if (!visible || stopped || failed || player?.open || document.hidden || stage.hidden) {
+      if (!visible || stopped || failed || player?.open || document.hidden || stage.hidden || document.querySelector('.dalkom-fullscreen')) {
         video.pause();
         return;
       }
-      if (!video.hasAttribute('src')) video.src = 'scenes/' + film + '.mp4';
+      if (!video.hasAttribute('src')) video.src = stage.dataset.filmSrc || 'scenes/' + film + '.mp4';
       video.muted = true;
       video.play().catch(error => {
         if (error.name === 'AbortError') return;
@@ -73,7 +73,7 @@
       selected = index;
       pending = index * 4;
       stage.classList.remove('is-playing');
-      cover.src = 'scenes/' + posters[index] + '.webp';
+      cover.src = posters[index];
       onFrame?.(pending);
       if (failed || !video.readyState) return;
       video.currentTime = pending;
@@ -108,6 +108,7 @@
     if (player) new MutationObserver(sync).observe(player, { attributes: true, attributeFilter: ['open'] });
     document.addEventListener('coco:language', labels);
     document.addEventListener('visibilitychange', sync);
+    document.addEventListener('coco:photos', sync);
     window.cocoObserveMotion(stage, inView => { visible = inView; sync(); });
     const pause = () => { stopped = true; sync(); };
     return { seek, sync, pause };

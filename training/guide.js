@@ -46,9 +46,11 @@
   const vehicles = ['coco', 'fami', 'open'];
   const words = () => copy[window.cocoLanguage?.()] || copy.ko;
   const name = link => words().models[vehicles.indexOf(link.dataset.guide)];
-  const title = link => link.dataset.guide === 'promo'
-    ? words().promoTitle
-    : words().title.replace('{name}', name(link));
+  const title = link => {
+    if (link.hasAttribute('data-portrait')) return link.dataset.filmTitle || link.innerText;
+    if (link.dataset.guide === 'promo') return words().promoTitle;
+    return words().title.replace('{name}', name(link));
+  };
   const positions = new Map();
   let active;
   function translate() {
@@ -59,7 +61,7 @@
     });
     links.forEach(link => {
       // The film has its own localized caption and duration in the link.
-      if (link.dataset.guide === 'promo') return;
+      if (link.dataset.guide === 'promo' || link.hasAttribute('data-portrait')) return;
       const label = link.querySelector('strong');
       if (label) label.textContent = name(link);
       const time = link.querySelector('.training-label span')?.textContent;
@@ -88,6 +90,7 @@
       status.querySelector('a').href = link.href;
       dialog.querySelector('h2').textContent = title(link);
       video.setAttribute('aria-label', title(link));
+      dialog.classList.toggle('is-portrait', link.hasAttribute('data-portrait'));
       dialog.returnValue = '';
       dialog.showModal();
       window.pushPopupState?.();
@@ -119,6 +122,7 @@
     if (video.ended) positions.delete(active.dataset.guide);
     else if (video.currentTime > 0) positions.set(active.dataset.guide, video.currentTime);
     video.pause();
+    dialog.classList.remove('is-portrait');
     video.removeAttribute('src');
     video.load();
     active.focus({preventScroll: true});

@@ -9,7 +9,7 @@
   --island-roast: #482e22;
   --island-space: clamp(16px, 4.8vw, 25px);
 }
-.island-film, .roast-photo {
+.island-film {
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -18,7 +18,7 @@
   aspect-ratio: 16 / 9;
 }
 .island-film[hidden], .island-film [hidden] { display: none !important; }
-.island-film > .island-poster, .island-film > video, .roast-photo > img {
+.island-film > .island-poster, .island-film > video {
   position: absolute;
   display: block;
   inset: 0;
@@ -87,13 +87,6 @@ html[lang=ko] :is(#page-dalkom, #page-latte, #page-hundert) { word-break: keep-a
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
-}
-.shop-heading img {
-  width: clamp(74px, 23vw, 106px);
-  height: clamp(74px, 23vw, 106px);
-  flex: none;
-  object-fit: cover;
-  border-radius: 15px;
 }
 .shop-heading h2, .park-heading h2 {
   color: var(--island-ink);
@@ -326,7 +319,6 @@ html[lang=ko] :is(#page-dalkom, #page-latte, #page-hundert) { word-break: keep-a
   .paper-view { width: min(80%, 220px); margin: auto; }
   .island-offer [data-choice-copy=couponCounter] { font-size: 14px; }
 }
-.roast-photo { aspect-ratio: 2.75; }
 #page-dalkom .dalkom-recommendation { margin: 0 0 18px; border: 1px solid var(--island-edge); box-shadow: none; }
 .owner-byline { padding: var(--island-space); }
 .owner-byline [hidden] { display: none !important; }
@@ -522,7 +514,7 @@ body #giftFab > span:last-child { font-size: 13px !important; }
   animation: none !important;
   font-size: 0 !important;
 }
-#couponPopupBg .gift-partner-dalkom > div:first-child > div:first-child { background: url('scenes/dessert.webp') center / cover !important; }
+#couponPopupBg .gift-partner-dalkom > div:first-child > div:first-child { background: url('dalkom/peanut.webp') center / cover !important; }
 #couponPopupBg .gift-partner-park > div:first-child > div:first-child { background: url('scenes/domes.webp') center / cover !important; }
 #couponPopupBg .gift-partner-card > div:last-child { color: var(--island-text) !important; border-color: var(--island-edge) !important; }
 #couponPopupBg .gift-partner-card > div:first-child > div:nth-child(2) > div:nth-child(2) { color: var(--island-text) !important; }

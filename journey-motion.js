@@ -52,7 +52,7 @@ function setupCouponStory(text){
   caption.append(note);
   return note;
  });
- const posters=['counter','shop','cream'];
+ const posters=['dalkom/pickup.webp','dalkom/shop.webp','dalkom/taste.webp'];
  let phase=-1;
  const buttons=posters.map((_,i)=>{
   const b=document.createElement('button');
